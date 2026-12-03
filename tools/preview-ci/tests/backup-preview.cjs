@@ -8,10 +8,11 @@ const url = 'http://127.0.0.1:40227/teste-backup/';
 const html = fs.readFileSync(path.join(root, 'preview/teste-backup/index.html'));
 const now = Date.UTC(2026, 10, 26, 15);
 const active = {
-  id:'teste', name:'Projeto de teste', next:4, priorityRank:1, projectCreatedAt:now, cards:[
+  id:'teste', name:'Projeto de teste', next:5, priorityRank:1, projectCreatedAt:now, cards:[
     {id:1, text:'Ideia com caracteres especiais <em>🧪</em>', ideaTitle:'Título', stage:0, attachments:[{id:'referencia-do-oficial'}]},
     {id:2, text:'Nota concluída', stage:0, completedAt:now},
-    {id:3, text:'Nota arquivada', stage:0, archived:true}
+    {id:3, text:'Nota arquivada', stage:0, archived:true},
+    {id:4, text:'Nota na lixeira', stage:0, archived:true, trashedAt:1}
   ]
 };
 const fixture = {version:2, active:'teste', projects:[
@@ -72,10 +73,28 @@ async function run() {
       assert.equal(await page.locator('#syncPanel, #drivePanel').count(), 0);
 
       if (width >= 850) {
+        const noteViews = page.locator('#desktopNoteViews');
+        assert(await noteViews.isHidden());
+        await page.locator('#desktopProjectNav [data-project-nav="teste"]').dblclick();
+        await noteViews.waitFor({state:'visible'});
         await page.locator('#desktopNoteViews [data-note-view="completed"]').click();
         await page.locator('#stages').getByText('Nota concluída', {exact:true}).waitFor();
         await page.locator('#desktopNoteViews [data-note-view="archived"]').click();
         await page.locator('#stages').getByText('Nota arquivada', {exact:true}).waitFor();
+        await page.locator('#noteTrashToggle').click();
+        const trash = page.locator('#stages[data-note-view="trash"]');
+        await trash.getByText('Nota na lixeira', {exact:true}).waitFor();
+        const purge = trash.getByRole('button', {name:'Excluir definitivamente'});
+        const confirmation = page.waitForEvent('dialog');
+        const purgeClick = purge.click();
+        const dialog = await confirmation;
+        assert.match(dialog.message(), /Excluir definitivamente/);
+        await dialog.dismiss();
+        await purgeClick;
+        assert((await read()).projects[0].cards.some(card => card.id === 4));
+        await trash.getByRole('button', {name:'Restaurar'}).click();
+        await trash.getByText('Nenhuma nota na lixeira.').waitFor();
+        assert(!(await read()).projects[0].cards.find(card => card.id === 4).trashedAt);
         await page.locator('#manageProjects').click();
         await page.locator('#completedProjectsToggle').click();
         await page.locator('#projectCollectionDialog').getByText('Projeto concluído de teste', {exact:false}).waitFor();
