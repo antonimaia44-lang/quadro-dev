@@ -57,12 +57,23 @@ async function mock(context) {
 
 async function waitFor(p,selector) { await p.locator(selector).waitFor({timeout:8000}); }
 async function status(p, label) { await p.waitForFunction(label => document.querySelector('#driveStatus').textContent.includes(label),label,{timeout:8000}); }
+async function openDrive(p) {
+  const panel = p.locator('#drivePanel');
+  if (!await panel.evaluate(element => element.open)) await panel.locator('summary').click();
+}
+async function sync(p) {
+  await openDrive(p);
+  await p.locator('#driveSync').click();
+}
 async function connect(p) {
   await p.goto('http://localhost:5118/');
   await p.waitForFunction(()=>window.google && window.QuadroDriveSync);
   await p.locator('#drivePanel summary').click();
   await p.locator('#driveConnect').click();
-  await status(p,'Quadro sincronizado');
+  await status(p,'Quadro sincronizado').catch(async error => {
+    console.error('Estado do Drive:', await p.locator('#driveStatus').textContent());
+    throw error;
+  });
 }
 function image(name){return {name,mimeType:'image/png',buffer:png};}
 function cardsOn(p) { return p.evaluate(()=>window.quadro.read().projects.flatMap(project=>project.cards)); }
@@ -74,7 +85,7 @@ function cardsOn(p) { return p.evaluate(()=>window.quadro.read().projects.flatMa
     await mock(desktop);await mock(phone);
     const d = await desktop.newPage(), p = await phone.newPage();
     const errors = []; d.setDefaultTimeout(10000); p.setDefaultTimeout(10000);
-    for(const page of [d,p])page.on('pageerror',error=>errors.push(error.message));
+    for(const page of [d,p])page.on('pageerror',error=>{errors.push(error.message); console.error(error.stack)});
     await Promise.all([connect(d),connect(p)]);
     await p.locator('#ideasToggle').click();
     await p.locator('#manageProjectsFromIdeas').click();
@@ -83,15 +94,16 @@ function cardsOn(p) { return p.evaluate(()=>window.quadro.read().projects.flatMa
     await p.locator('#manageDialogActions #manageProjects').click();
     if(await p.locator('#ideasDialog').evaluate(e=>e.open)) await p.locator('#closeIdeasDialog').click();
     await p.waitForTimeout(1600);
-    await d.locator('#driveSync').click();
+    await sync(d);
     await d.waitForFunction(()=>window.quadro.read().projects.some(x=>x.id==='demo'&&x.priorityRank===1));
 
     await p.locator('#idea').fill('Ideia digitada no celular');
     await p.locator('[data-capture="demo"]').tap();
     await p.waitForFunction(()=>window.quadro.read().projects[0].cards.some(c=>c.text==='Ideia digitada no celular'));
     await p.waitForTimeout(1300);
-    await d.locator('#driveSync').click();
+    await sync(d);
     await d.waitForFunction(()=>window.quadro.read().projects[0].cards.some(c=>c.text==='Ideia digitada no celular'));
+    await d.locator('#captureToggle').click();
     await d.locator('#idea').fill('Cartão fictício com três imagens');
     await d.locator('#captureAddImages').click();
     await d.locator('#captureImages').setInputFiles([image('a.png'),image('b.png'),image('c.png'),image('d.png')]);
@@ -102,21 +114,24 @@ function cardsOn(p) { return p.evaluate(()=>window.quadro.read().projects.flatMa
     assert.equal(await d.locator('#captureImageList li').count(),1);
     await d.locator('#captureImages').setInputFiles(image('b.png'));
     failImage=true;
-    await d.locator('[data-capture="demo"]').click();
+    await d.locator('[data-capture-target="demo"]').click();
     await d.waitForFunction(()=>document.querySelector('#captureImageStatus').textContent.includes('HTTP 503')).catch(async e=>{console.log(await d.locator('#captureImageStatus').textContent(),errors);throw e});
     assert.equal((await cardsOn(d)).filter(c=>c.text.startsWith('Cartão fictício')).length,0);
     assert(await d.locator('#captureAddImages').evaluate(e=>e.classList.contains('is-error')));
     failImage=false;
     expire=true;
-    await d.locator('#driveSync').click();
+    await d.keyboard.press('Escape');
+    await sync(d);
     await d.getByRole('button',{name:'Reconectar Google Drive'}).waitFor();
+    await d.locator('#captureToggle').click();
     assert.equal(await d.locator('#idea').inputValue(),'Cartão fictício com três imagens');
     assert.equal(await d.locator('#captureImageList li').count(),2);
-    await d.locator('[data-capture="demo"]').click();
+    await d.locator('[data-capture-target="demo"]').click();
     await d.waitForFunction(()=>document.querySelector('#captureAddImages').classList.contains('is-success'));
     await d.waitForFunction(()=>window.quadro.read().projects[0].cards.some(c=>c.attachments?.length===2));
+    await d.keyboard.press('Escape');
     await d.waitForTimeout(1600);
-    await p.locator('#driveSync').click();
+    await sync(p);
     await p.waitForFunction(()=>window.quadro.read().projects[0].cards.some(c=>c.attachments?.length===2));
     await p.locator('#ideasToggle').click();
     await p.locator('#tabs [data-view="demo"]').click();
@@ -134,7 +149,7 @@ function cardsOn(p) { return p.evaluate(()=>window.quadro.read().projects.flatMa
     assert.equal(await p.locator('#attachmentZoom').getAttribute('aria-pressed'),'true');
     await p.screenshot({path:path.join(output,'quadro-anexos-mobile.png')});
     await p.locator('#attachmentClose').click();
-    await p.locator('#editDescription').click();
+    await p.locator('#cardDescription').click();
     await p.locator('#detailAddImages').click();
     await p.locator('#detailImages').setInputFiles(image('c.png'));
     await p.waitForFunction(()=>window.quadro.read().projects[0].cards.some(c=>c.attachments?.length===3));
@@ -152,7 +167,7 @@ function cardsOn(p) { return p.evaluate(()=>window.quadro.read().projects.flatMa
     await p.waitForFunction(()=>window.quadro.read().projects[0].cards.some(c=>c.attachments?.length===3));
     await p.locator('#closeDescription').click();
     await p.waitForTimeout(1600);
-    await d.locator('#driveSync').click();
+    await sync(d);
     await d.waitForFunction(()=>window.quadro.read().projects[0].cards.some(c=>c.attachments?.length===3));
     const download = d.waitForEvent('download');
     await d.locator('#driveBackup').click();
