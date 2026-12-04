@@ -588,6 +588,7 @@
     if (editing) resizeAttachments($('detailEditorWrap'), $('detailEditList'));
   });
   $('cardDetail').addEventListener('close', () => {
+    if ($('cardDetail').open) return;
     if ($('attachmentRemoveConfirm').open) $('attachmentRemoveConfirm').close();
     $('detailAttachmentPanel').hidden = true;
     $('detailAddImages').setAttribute('aria-expanded','false');

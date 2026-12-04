@@ -13,6 +13,8 @@
  outline:3px solid #0092ff;outline-offset:3px
 }
 .attachment-controls{margin:12px 0}
+#captureBody > .attachment-controls:has(#captureImageStatus:not([hidden])){margin:6px 0 0}
+#captureBody > .attachment-controls #captureImageStatus:not([hidden]){margin:0;padding:7px 10px;border:1px solid #51718a;border-radius:8px;background:#123b58;color:#e5f0f6;font-size:13px;font-weight:400;line-height:1.4}
 #captureImageList,#detailImageList ul{list-style:none;padding:0;margin:8px 0}
 .attachment-controls li{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
 .attachment-controls li span,.attachment-controls li button{overflow-wrap:anywhere;min-width:0}
@@ -349,3 +351,14 @@ body #ideasDialog #manageProjectsFromIdeas:not(:disabled):hover{background:#f0f1
  body .capture .project-menu-heading #newProject,
  body .capture .project-menu-heading #newProject:not(:disabled):hover{color:#fff}
 }
+@media(max-width:849px){
+ body .capture .project-menu-heading #newProject,
+ body .capture .project-menu-heading #newProject:not(:disabled):hover{color:#fff}
+ body .board > .capture{border:0;border-bottom:1px solid #31516a;border-radius:0}
+}
+
+/* Mensagens de atenção, sem alterar estados de sucesso ou progresso. */
+body .quadro-warning:not([hidden]){background:#704500!important;border:1px solid #e9ac44!important;border-radius:8px;color:#fff!important;padding:8px 10px;overflow-wrap:anywhere}
+body .quadro-warning.attention-pulse{animation:quadro-warning-pulse .65s ease-in-out 2}
+@keyframes quadro-warning-pulse{0%,100%{opacity:1}50%{opacity:.7}}
+@media(prefers-reduced-motion:reduce){body .quadro-warning.attention-pulse{animation:none}}
