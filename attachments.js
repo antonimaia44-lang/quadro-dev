@@ -236,15 +236,15 @@
   }
   $('captureAddImages').onclick = () => void toggleAttachmentPanel('capture');
   $('captureChooseImage').onclick = () => openFilePicker('captureImages');
+  function addCaptureFiles(files) {
+    if (!files.length || working) return;
+    try { draft.push(...fileItems(files, maxCount - draft.length)); renderDraft(); report('captureImageStatus'); }
+    catch (error) { report('captureImageStatus', error.message); }
+  }
   $('captureImages').onchange = event => {
     const files = Array.from(event.target.files);
     event.target.value = '';
-    if (!files.length || working) return;
-    try {
-      draft.push(...fileItems(files, maxCount - draft.length));
-      renderDraft();
-      report('captureImageStatus');
-    } catch (error) { report('captureImageStatus', error.message); }
+    addCaptureFiles(files);
   };
 
   function renderDetail(card, edit) {
@@ -352,15 +352,30 @@
       }
     }
   });
-  $('detailImages').onchange = event => {
-    const files = Array.from(event.target.files);
-    event.target.value = '';
+  function addDetailFiles(files) {
     if (!files.length || working || !board.canEditDetail(editContext)) return;
     try {
-      editQueue = fileItems(files, maxCount - (board.detailCard().attachments?.length ?? 0));
+      editQueue.push(...fileItems(files, maxCount - (board.detailCard().attachments?.length ?? 0) - editQueue.length));
       renderDetail(editTarget, true);
       void uploadEdit();
     } catch (error) { report('detailImageStatus', error.message); }
+  }
+  for (const which of ['capture', 'detail']) {
+    const panel = $(which + 'AttachmentPanel');
+    panel.addEventListener('dragover', event => {
+      if (Array.from(event.dataTransfer.types).includes('Files')) { event.preventDefault(); event.dataTransfer.dropEffect = 'copy'; }
+    });
+    panel.addEventListener('drop', event => {
+      if (!Array.from(event.dataTransfer.types).includes('Files')) return;
+      event.preventDefault();
+      if (which === 'capture') addCaptureFiles(Array.from(event.dataTransfer.files));
+      else addDetailFiles(Array.from(event.dataTransfer.files));
+    });
+  }
+  $('detailImages').onchange = event => {
+    const files = Array.from(event.target.files);
+    event.target.value = '';
+    addDetailFiles(files);
   };
 
   function closeViewerImage() {
@@ -412,6 +427,7 @@
     const ref = items[index];
     viewer = { ref, items, index };
     $('attachmentTitle').textContent = ref.name;
+    $('attachmentRename').hidden = !(ref.blob || (board.detailCard()?.attachments?.some(item => item.id === ref.id) && board.canEditDetail(board.editContext())));
     $('attachmentNavigation').hidden = items.length < 2;
     $('attachmentPrevious').disabled = index === 0;
     $('attachmentNext').disabled = index === items.length - 1;
@@ -426,6 +442,38 @@
   }
   $('attachmentPrevious').onclick = () => { if (viewer && viewer.index > 0) selectViewerImage(viewer.items, viewer.index - 1); };
   $('attachmentNext').onclick = () => { if (viewer && viewer.index < viewer.items.length - 1) selectViewerImage(viewer.items, viewer.index + 1); };
+
+  $('attachmentViewer').addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) return;
+    if (event.key === 'ArrowLeft' && !$('attachmentPrevious').disabled) { event.preventDefault(); $('attachmentPrevious').click(); }
+    if (event.key === 'ArrowRight' && !$('attachmentNext').disabled) { event.preventDefault(); $('attachmentNext').click(); }
+  });
+  $('attachmentRename').onclick = () => {
+    const current = viewer;
+    if (!current || working) return;
+    const proposed = prompt('Novo nome do anexo:', current.ref.name);
+    if (proposed === null) return;
+    const name = proposed.trim();
+    if (!name || name.length > 180) { report('attachmentStatus', 'Informe um nome de até 180 caracteres.'); return; }
+    if (current.ref.blob) {
+      current.ref.name = name;
+      if (draft.includes(current.ref)) renderDraft();
+      else if (editQueue.includes(current.ref)) renderDetail(board.detailCard(), true);
+    } else {
+      const context = board.editContext();
+      if (!board.canEditDetail(context)) { report('attachmentStatus', 'A nota mudou. Abra o anexo novamente.'); return; }
+      const refs = board.detailCard().attachments ?? [];
+      if (!refs.some(ref => ref.id === current.ref.id)) { report('attachmentStatus', 'O anexo mudou. Abra-o novamente.'); return; }
+      try {
+        board.saveAttachments(context, refs.map(ref => ref.id === current.ref.id ? {...ref, name} : ref));
+        renderDetail(board.detailCard(), editing);
+      } catch (error) { report('attachmentStatus', error.message); return; }
+    }
+    current.ref.name = name;
+    $('attachmentTitle').textContent = name;
+    $('attachmentImage').alt = name;
+    report('attachmentStatus', 'Nome atualizado no Quadro Dev.');
+  };
 
   $('attachmentConnect').onclick = async () => {
     const current = viewer;
