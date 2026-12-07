@@ -671,7 +671,14 @@ body{background:#fff;color:#111827}.board{background:#fff;border-radius:8px;padd
 .bottom-tools .bottom-panel button:not(:disabled){background:#1c405a;color:#fff;border:1px solid #7a9aaf}
 .bottom-tools .bottom-panel button:not(:disabled):hover{background:#315b76;color:#fff;border-color:#a5c2d3}
 .bottom-tools .bottom-panel button:disabled{background:#123b58;color:#c2d4e0;border:1px solid #7a9aaf;opacity:1}
-</style><link rel="stylesheet" href="attachments.css?v=3"></head><body><main class="shell"><aside class="project-sidebar" id="projectSidebar" aria-label="Projetos"><div class="sidebar-title">Quadro Dev</div></aside><section class="board"><header><div><h1>Quadro Dev <span class="version-label">v3</span></h1></div></header>
+
+#detailSaveStatus:not([hidden]){min-height:40px;display:flex;align-items:center;box-sizing:border-box}
+#aiResponseTools{margin-top:12px;display:flex;justify-content:flex-end}#aiResponseTools button{margin:0}#aiResponseRead{margin-top:12px;white-space:pre-wrap}#aiResponseDialog{position:fixed;width:min(92vw,440px);max-width:92vw;max-height:90dvh;overflow:auto;padding:16px;background:#123b58;color:#fff;border:1px solid #51718a;border-radius:16px;box-shadow:none}#aiResponseDialog::backdrop{background:transparent;backdrop-filter:none}#aiResponseDialog h2{margin:0 50px 12px 0;font-size:18px}#aiResponseDialog textarea,#aiResponseDialog select{width:100%;background:#001c31;color:#fff;border:1px solid #55758d;border-radius:8px;font:inherit}#aiResponseDialog textarea{min-height:300px;padding:12px;resize:vertical}#aiResponseDialog select{min-height:42px;margin-bottom:12px;padding:8px}#aiResponseDialog .ai-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}#aiResponseDialog .ai-actions button{margin:0;min-height:44px;background:#feff9d;border:1px solid #feff9d;color:#004980}#closeAiResponse{position:absolute;right:12px;top:12px;width:40px;min-height:40px;margin:0;padding:0;background:#1c405a;border:1px solid #7a9aaf;color:#fff;font-size:22px}#aiResponseError{color:#ffd0d0;font-size:13px}#aiResponseTools{margin-top:12px}#aiResponseTools button{min-height:40px;background:#1c405a;color:#fff;border:1px solid #7a9aaf}#aiResponseInput{display:block;width:100%;min-height:110px;margin:8px 0;background:#001c31;color:#fff;border:1px solid #7a9aaf;padding:10px;font:inherit}#aiResponseTools[hidden],#aiResponseForm[hidden]{display:none}.ai-response-list{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;margin-top:14px;padding-bottom:6px;white-space:normal}.ai-response{position:relative;flex:0 0 100%;min-width:0;padding:12px;background:#002947;border-radius:6px;white-space:pre-wrap;scroll-snap-align:start}.ai-response-list:has(.ai-response:nth-child(2)) .ai-response{flex-basis:85%}.ai-response strong{display:block;padding-right:44px;color:#feff9d}.ai-response-delete{position:absolute;right:6px;top:6px;display:grid;place-items:center;width:36px;min-height:36px;padding:7px;margin:0;background:transparent;color:#c2d4e0;border:0}.ai-response-delete svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ai-response-delete:hover,.ai-response-delete:focus-visible{color:#fff;background:#512b32}
+
+#aiResponseTools{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}#cardDetail #aiResponseTools #detailSaveStatus:not([hidden]){display:block;flex:1;min-width:0;min-height:40px;margin:0;line-height:1.4;white-space:normal;overflow:visible}#addAiResponse{flex:none}.ai-response-carousel{margin-top:14px}.ai-response-stage{display:grid;grid-template-columns:32px minmax(0,1fr) 32px;align-items:center;gap:3px}.ai-response-stage.single{grid-template-columns:minmax(0,1fr)}.ai-response-stage .ai-response-list{display:block;overflow:visible;margin:0;padding:0}.ai-response-stage .ai-response{width:100%}.ai-response-nav{display:grid;place-items:center;width:32px;min-height:40px;padding:0;margin:0;background:transparent;border:0;color:#c2d4e0;font-size:24px;line-height:1}.ai-response-nav:disabled{opacity:.3}.ai-response-nav:not(:disabled):hover{color:#fff;background:#1c405a}.ai-response-counter{text-align:center;margin:5px 0 0;color:#c2d4e0;font-size:13px;line-height:1.3}.ai-response-stage button{touch-action:manipulation}
+
+#cardDetail .ai-response-delete,#cardDetail .ai-response-delete:focus{background:transparent!important;color:#c2d4e0!important;border:0!important}#cardDetail .ai-response-delete:hover,#cardDetail .ai-response-delete:focus-visible{background:#512b32!important;color:#fff!important}#cardDetail .ai-response{cursor:pointer}#cardDetail .ai-response:has(.ai-delete-confirm){min-height:156px}#cardDetail .ai-response:has(.ai-delete-confirm)::after{content:"";position:absolute;inset:0;z-index:2;background:rgba(0,0,0,.6);border-radius:inherit;pointer-events:none}#cardDetail .ai-delete-confirm{position:absolute;z-index:3;top:42px;right:6px;width:max-content;max-width:calc(100% - 12px);margin:0;padding:10px 12px;text-align:center;background:#4a1f28;border:1px solid #a45e65;border-radius:8px;white-space:normal;cursor:default}#cardDetail .ai-delete-confirm p{margin:0 0 8px;font-size:13px}#cardDetail .ai-delete-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#cardDetail .ai-delete-actions button{min-width:0;min-height:32px;padding:5px 12px;margin:0;background:#1c405a;border:1px solid #7a9aaf;color:#fff}#cardDetail .ai-delete-actions button:last-child{background:#ffb7b7;border-color:#ffb7b7;color:#651717}#noteSortWrap{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;color:#c2d4e0;font-size:13px}#noteSort{min-height:38px;padding:6px 10px;background:#1c405a;color:#fff;border:1px solid #7a9aaf;border-radius:8px;font:inherit}
+</style><link rel="stylesheet" href="attachments.css?v=4"></head><body><main class="shell"><aside class="project-sidebar" id="projectSidebar" aria-label="Projetos"><div class="sidebar-title">Quadro Dev</div></aside><section class="board"><header><div><h1>Quadro Dev <span class="version-label">v3</span></h1></div></header>
 <section class="capture"><div class="capture-heading"><label for="idea">Qual é a ideia?</label><button id="captureToggle" class="desktop-only" aria-expanded="false" aria-controls="captureBody" title="Abrir captura de ideia">Qual é a ideia?</button></div><div id="captureBody" hidden><script>if(matchMedia("(max-width:849px)").matches)document.getElementById("captureBody").hidden=false;</script><div class="capture-input-wrap" id="captureInputWrap"><textarea id="idea" placeholder="Digite a ideia completa e toque no projeto abaixo…" rows="3"></textarea><button type="button" id="captureAddImages" aria-label="Anexos" title="Anexos" aria-expanded="false" aria-controls="captureAttachmentPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5 12.3 20.2a5.5 5.5 0 0 1-7.8-7.8l9.2-9.2a3.7 3.7 0 0 1 5.2 5.2l-9.2 9.2a1.9 1.9 0 0 1-2.7-2.7l8.5-8.5"/></svg><span id="captureAttachmentCount" class="attachment-badge" hidden></span></button><div id="captureAttachmentPanel" class="attachment-panel" hidden><strong>Anexos</strong><ul id="captureImageList" class="attachment-preview-list" hidden></ul><button type="button" id="captureChooseImage">Adicionar imagem</button></div></div><div class="attachment-controls">
 <input type="file" id="captureImages" accept="image/png,image/jpeg,image/webp" multiple hidden>
 <p id="captureImageStatus" role="status" hidden></p>
@@ -689,11 +696,12 @@ body{background:#fff;color:#111827}.board{background:#fff;border-radius:8px;padd
   <button type="button" data-note-view="archived" aria-pressed="false" aria-controls="stages">Arquivados</button>
   <button id="noteTrashToggle" type="button" data-note-view="trash" aria-pressed="false" aria-controls="stages">Lixeira</button>
  </nav>
- <p id="noteTrashStatus" role="status"></p>
+ <label id="noteSortWrap" hidden>Ordenar por <select id="noteSort"><option value="number">Número (maior primeiro)</option><option value="recent">Mais recentes primeiro</option></select></label><p id="noteTrashStatus" role="status"></p>
 </div><div class="stages" id="stages"></div><section id="otherProjectsSection" class="desktop-only" aria-labelledby="otherProjectsTitle" hidden><h2 id="otherProjectsTitle">Outros projetos</h2><nav id="otherProjectsNav" aria-label="Outros projetos"></nav></section><section class="archive" id="archive" hidden></section><div class="bottom-tools"><details id="desktopTools" class="desktop-only"><summary>Backup</summary><div class="bottom-panel"><strong>Backup</strong><div class="tabs"><button id="exportBackup">↓ Exportar backup</button><button id="importBackup">↑ Importar backup</button><input id="importFile" type="file" accept=".json,application/json" hidden></div></div></details><details id="syncPanel"><summary>Sincronização Google <span id="syncIndicator" class="sync-dot" role="img" aria-label="Sincronização Google desconectada" title="Sincronização Google desconectada"></span></summary><div class="bottom-panel"><strong>Sincronização Google</strong><p id="syncStatus" role="status" aria-live="polite">Modo local. Nenhuma conexão Firebase ativa.</p><p id="syncAccount" hidden></p><div class="tabs"><button id="syncPrepare">Preparar conexão</button><button id="syncLogin" disabled>Entrar com Google</button><button id="syncLogout" disabled>Sair</button><button id="syncRecovery">Exportar recuperação</button></div><section id="syncConflict" hidden><p>Existem duas versões. Exporte a recuperação e verifique o arquivo salvo antes de escolher.</p><button id="syncVerify">Verificar arquivo salvo</button><input id="syncRecoveryFile" type="file" accept=".json,application/json" hidden><div class="tabs"><button id="syncUseLocal" disabled>Manter versão deste dispositivo</button><button id="syncUseRemote" disabled>Usar versão da conta Google</button></div></section></div></details><details id="drivePanel" class="drive-panel" aria-label="Google Drive"><summary>Google Drive <span id="driveIndicator" class="sync-dot" role="img" aria-label="Google Drive não sincronizado" title="Google Drive não sincronizado"></span></summary><div class="bottom-panel"><strong>Google Drive</strong>
 <div class="drive-actions"><button type="button" id="driveConnect">Conectar Google Drive</button><button type="button" id="driveDisconnect" hidden>Desconectar</button></div>
 <p id="driveStatus" role="status"></p><div class="drive-actions"><button type="button" id="driveBackup">Exportar backup com imagens</button><button type="button" id="driveRestore">Restaurar backup</button></div><input type="file" id="driveBackupFile" accept=".json,application/json" hidden>
 </div></details></div><footer id="storageNote">Versão local · alterações salvas neste navegador. Firebase ainda desconectado.</footer></section></main><div class="toast" id="toast" role="status" hidden></div><dialog id="ideasDialog" aria-labelledby="ideasDialogTitle"><div class="ideas-dialog-header"><h2 id="ideasDialogTitle">Projetos</h2><button id="closeIdeasDialog" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="ideasDialogContent"><p id="ideasEmptyProjects" class="empty" hidden>Nenhum projeto disponível.</p><button id="manageProjectsFromIdeas" type="button">Gerenciar projetos</button></div></dialog><dialog id="projectConfirm" aria-labelledby="projectConfirmTitle"><h2 id="projectConfirmTitle"></h2><p id="projectConfirmText"></p><p id="projectConfirmStatus" role="status"></p><div class="tabs"><button id="cancelProjectAction" autofocus>Cancelar</button><button id="confirmProject"></button></div></dialog><dialog id="priorityDialog" aria-labelledby="priorityDialogTitle"><h2 id="priorityDialogTitle">Prioridades preenchidas</h2><p id="priorityDialogName"></p><div class="priority-options"><button type="button" id="cancelPriority">Entendi</button></div></dialog><dialog id="projectRead" aria-labelledby="projectReadTitle"><h2 id="projectReadTitle"></h2><div id="projectReadCards"></div><button id="closeProjectRead">Fechar</button></dialog><dialog id="copyDialog"><h2>Texto completo para copiar</h2><p>A cópia automática não ficou disponível. Selecione e copie o texto abaixo.</p><textarea id="copyText" readonly aria-label="Texto completo do cartão"></textarea><button id="closeCopy">Fechar</button></dialog>
+<dialog id="aiResponseDialog" aria-labelledby="aiResponseHeading"><h2 id="aiResponseHeading">Resposta da IA</h2><button type="button" id="closeAiResponse" aria-label="Fechar">×</button><label for="aiResponseChoice">Resposta</label><select id="aiResponseChoice"></select><textarea id="aiResponseInput" aria-label="Texto da resposta da IA" placeholder="Cole aqui a resposta da IA"></textarea><p id="aiResponseError" role="alert"></p><div class="ai-actions"><button type="button" id="saveAiResponse">Incluir na nota</button></div></dialog>
 <dialog id="cardDetail" aria-labelledby="cardDetailTitle"><h2 id="cardDetailTitle"></h2>
 <p id="cardIdeaTitle" hidden></p>
 <div id="cardTitleEditor" hidden>
@@ -707,10 +715,10 @@ body{background:#fff;color:#111827}.board{background:#fff;border-radius:8px;padd
   <p>Toque nas palavras na ordem do título. Toque de novo para remover.</p>
   <div id="titleWords"></div>
 </section>
-<div id="cardDescription"></div><div id="detailEditorWrap" class="capture-input-wrap"><textarea id="cardEditor" aria-label="Descrição integral do cartão" hidden></textarea><button type="button" id="detailAddImages" aria-label="Anexos" title="Anexos" aria-expanded="false" aria-controls="detailAttachmentPanel" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5 12.3 20.2a5.5 5.5 0 0 1-7.8-7.8l9.2-9.2a3.7 3.7 0 0 1 5.2 5.2l-9.2 9.2a1.9 1.9 0 0 1-2.7-2.7l8.5-8.5"/></svg><span id="detailAttachmentCount" class="attachment-badge" hidden></span></button><div id="detailAttachmentPanel" class="attachment-panel" hidden><strong>Anexos</strong><ul id="detailEditList" class="attachment-preview-list" hidden></ul><button type="button" id="detailChooseImage">Adicionar imagem</button><button type="button" id="detailRetryImages" hidden>Tentar envio novamente</button></div></div><section id="detailAttachments" class="attachment-controls" aria-label="Anexos" hidden><div id="detailImageList"></div></section><input type="file" id="detailImages" accept="image/png,image/jpeg,image/webp" multiple hidden><p id="detailImageStatus" role="status" hidden></p><p id="detailSaveStatus" role="status" aria-live="polite" hidden></p><p id="detailStatus" role="status" aria-live="polite"></p><div class="detail-buttons"><button id="copyDetail" class="mobile-only" type="button" aria-label="Copiar ideia"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="12" height="13" rx="2"></rect><path d="M5 8H4v13h12v-2"></path></svg><span>Copiar</span></button><button id="editDescription"><span class="desktop-only">Editar descrição</span><span class="mobile-only">Editar</span></button><button id="archiveDetail" class="mobile-only" type="button">Arquivar</button><button id="completeDetail" class="desktop-only" type="button">Concluído</button><div id="detailArchiveConfirm" class="mobile-only" hidden><p id="detailArchiveQuestion"></p><div class="archive-confirm-actions"><button id="cancelDetailArchive" type="button">Não</button><button id="confirmDetailArchive" type="button">Sim</button></div></div><button id="closeDescription" aria-label="Fechar"><span class="desktop-only" aria-hidden="true">×</span><span class="mobile-only" aria-hidden="true">×</span></button></div></dialog>
+<div id="cardDescription"></div><div id="detailEditorWrap" class="capture-input-wrap"><textarea id="cardEditor" aria-label="Descrição integral do cartão" hidden></textarea><button type="button" id="detailAddImages" aria-label="Anexos" title="Anexos" aria-expanded="false" aria-controls="detailAttachmentPanel" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5 12.3 20.2a5.5 5.5 0 0 1-7.8-7.8l9.2-9.2a3.7 3.7 0 0 1 5.2 5.2l-9.2 9.2a1.9 1.9 0 0 1-2.7-2.7l8.5-8.5"/></svg><span id="detailAttachmentCount" class="attachment-badge" hidden></span></button><div id="detailAttachmentPanel" class="attachment-panel" hidden><strong>Anexos</strong><ul id="detailEditList" class="attachment-preview-list" hidden></ul><button type="button" id="detailChooseImage">Adicionar imagem</button><button type="button" id="detailRetryImages" hidden>Tentar envio novamente</button></div></div><div id="aiResponseRead" hidden></div><div id="aiResponseTools" hidden><p id="detailSaveStatus" role="status" aria-live="polite" hidden></p><button type="button" id="addAiResponse" aria-haspopup="dialog">Resposta da IA</button></div><section id="detailAttachments" class="attachment-controls" aria-label="Anexos" hidden><div id="detailImageList"></div></section><input type="file" id="detailImages" accept="image/png,image/jpeg,image/webp" multiple hidden><p id="detailImageStatus" role="status" hidden></p><p id="detailStatus" role="status" aria-live="polite"></p><div class="detail-buttons"><button id="copyDetail" class="mobile-only" type="button" aria-label="Copiar ideia"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="12" height="13" rx="2"></rect><path d="M5 8H4v13h12v-2"></path></svg><span>Copiar</span></button><button id="editDescription"><span class="desktop-only">Editar descrição</span><span class="mobile-only">Editar</span></button><button id="archiveDetail" class="mobile-only" type="button">Arquivar</button><button id="completeDetail" class="desktop-only" type="button">Concluído</button><div id="detailArchiveConfirm" class="mobile-only" hidden><p id="detailArchiveQuestion"></p><div class="archive-confirm-actions"><button id="cancelDetailArchive" type="button">Não</button><button id="confirmDetailArchive" type="button">Sim</button></div></div><button id="closeDescription" aria-label="Fechar"><span class="desktop-only" aria-hidden="true">×</span><span class="mobile-only" aria-hidden="true">×</span></button></div></dialog>
 <dialog id="attachmentRemoveConfirm" aria-labelledby="attachmentRemoveTitle" aria-describedby="attachmentRemoveQuestion"><h2 id="attachmentRemoveTitle">Remover imagem?</h2><p id="attachmentRemoveQuestion">Remover <strong id="attachmentRemoveName"></strong> desta nota?</p><div class="attachment-confirm-actions"><button type="button" id="cancelAttachmentRemove" autofocus>Não</button><button type="button" id="confirmAttachmentRemove">Sim</button></div></dialog>
 <dialog id="attachmentViewer" aria-labelledby="attachmentTitle">
-<div class="attachment-view-header"><h2 id="attachmentTitle">Anexo</h2><button type="button" id="attachmentRename">Renomear</button><button type="button" id="attachmentClose" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="attachment-view-header"><div class="attachment-name-area"><button type="button" id="attachmentNameControl" aria-label="Renomear imagem"><span id="attachmentTitle">Anexo</span><span class="attachment-name-hint">renomear</span></button><span id="attachmentNameReadonly" hidden></span><input id="attachmentNameInput" type="text" maxlength="180" aria-label="Nome da imagem" hidden></div><button type="button" id="attachmentClose" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <p id="attachmentStatus" role="status"></p><button type="button" id="attachmentConnect" hidden>Conectar Google Drive</button>
 <div id="attachmentViewport" hidden tabindex="0" aria-label="Imagem de referência"><img id="attachmentImage" alt=""></div>
 <div id="attachmentNavigation" class="attachment-navigation" hidden><button type="button" id="attachmentPrevious" aria-label="Imagem anterior">&#8249;</button><span id="attachmentPosition" aria-live="polite"></span><button type="button" id="attachmentNext" aria-label="Pr&#243;xima imagem">&#8250;</button></div>
@@ -720,14 +728,14 @@ body{background:#fff;color:#111827}.board{background:#fff;border-radius:8px;padd
 <dialog id="historyDialog"><h2>Histórico de implementações</h2><p id="historyNoteTitle" hidden></p><div id="historyText"></div><div id="historyAttachments" class="attachment-controls"></div><button id="closeHistory">Fechar</button></dialog>
 <script>/* Ideia 021: deterministic lifecycle; no network or storage. */
 (function(root){'use strict';
-const DAY=86400000, fields=['readyEnteredAt','implementedAt','implementationArchivedAt','completedAt'];
+const DAY=86400000, fields=['readyEnteredAt','implementedAt','implementationArchivedAt','completedAt','archivedAt'];
 const validTime=v=>Number.isSafeInteger(v)&&v>=0;
 function validate(c){for(const k of fields)if(k in c&&!validTime(c[k]))throw Error('Data de etapa inválida');if('implementationHistory' in c&&typeof c.implementationHistory!=='boolean')throw Error('Histórico inválido');return c}
 function metadata(c){const m={};for(const k of [...fields,'implementationHistory'])if(k in c)m[k]=c[k];return m}
 function move(c,stage,now=Date.now()){if(c.stage===stage)return;c.stage=stage;delete c.readyEnteredAt;delete c.implementedAt;if(stage===2)c.readyEnteredAt=now;if(stage===3)c.implementedAt=now}
 function days(c,now=Date.now()){return c.stage===2&&validTime(c.readyEnteredAt)?Math.max(0,Math.floor((now-c.readyEnteredAt)/DAY)):null}
-function archive(c,now=Date.now()){c.archived=true;if(c.stage===3){c.implementationHistory=true;c.implementationArchivedAt=now}}
-function restore(c,now=Date.now()){c.archived=false;if(c.implementationHistory){move(c,1,now);delete c.implementationHistory;delete c.implementationArchivedAt}}
+function archive(c,now=Date.now()){c.archived=true;c.archivedAt=now;if(c.stage===3){c.implementationHistory=true;c.implementationArchivedAt=now}}
+function restore(c,now=Date.now()){c.archived=false;delete c.archivedAt;if(c.implementationHistory){move(c,1,now);delete c.implementationHistory;delete c.implementationArchivedAt}}
 const api=Object.freeze({validate,metadata,move,days,archive,restore});if(typeof module==='object'&&module.exports)module.exports=api;else root.QuadroLifecycle=api;
 })(typeof window==='object'?window:globalThis);
 </script>
@@ -980,6 +988,7 @@ function validate(value){
  }
  if(value.projects.length?!ids.has(value.active):value.active!==null)throw Error('Projeto ativo inválido');return value;
 }
+let desktopNoteSort='number';
 let desktopNoteView='active', desktopNoteProjectId=null, desktopNoteViewsVisible=false, lastCurrentProjectClick=-Infinity;
 const NOTE_TRASH_PERIOD=30*24*60*60*1000;
 const isNoteTrashed=card=>card.trashedAt!==undefined;
@@ -1043,7 +1052,7 @@ function noteCard(c,actions,opening){
   </div>
   <div class="card-description" data-description="${c.id}" role="button" tabindex="0" aria-label="Ler cartão ${num(c.id)}${c.ideaTitle?': '+esc(c.ideaTitle):''}" ${opening==='inline'?'aria-expanded="false" aria-controls="cardDetail"':'aria-haspopup="dialog"'}>
    ${c.ideaTitle?`<span class="card-title">${esc(c.ideaTitle)}</span>`:''}
-   <p class="text">${esc(c.text)}</p>
+   <p class="text">${esc(splitAiText(c.text).original)}</p>
    ${c.attachments?.length?`<div class="card-attachment-count" aria-label="${c.attachments.length} anexo(s)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5 12.3 20.2a5.5 5.5 0 0 1-7.8-7.8l9.2-9.2a3.7 3.7 0 0 1 5.2 5.2l-9.2 9.2a1.9 1.9 0 0 1-2.7-2.7l8.5-8.5"/></svg><span>${c.attachments.length}</span></div>`:''}
   </div>
   ${actions}
@@ -1073,8 +1082,10 @@ function renderDesktopNotes(project){
  for(const button of $('desktopNoteViews').querySelectorAll('button[data-note-view]')){
   button.setAttribute('aria-pressed',String(button.dataset.noteView===desktopNoteView));
  }
- if(desktopNoteView==='trash'){if(inlineDetailCard)promoteInlineDetail();$('stages').dataset.noteView='trash';return;}
- const cards=project.cards.filter(card=>noteState(card)===desktopNoteView).sort((a,b)=>b.id-a.id);
+ if(desktopNoteView==='trash'){$('noteSortWrap').hidden=true;if(inlineDetailCard)promoteInlineDetail();$('stages').dataset.noteView='trash';return;}
+ const sortVisible=['completed','archived'].includes(desktopNoteView);$('noteSortWrap').hidden=!sortVisible;
+ const timeKey=desktopNoteView==='completed'?'completedAt':'archivedAt';
+ const cards=project.cards.filter(card=>noteState(card)===desktopNoteView).sort((a,b)=>sortVisible&&desktopNoteSort==='recent'?((b[timeKey]??-1)-(a[timeKey]??-1)||b.id-a.id):b.id-a.id);
  const stages=$('stages');
  stages.dataset.noteView=desktopNoteView;
  const markup=card=>noteCard(card,desktopCardActions(card),noteOpening(project,card));
@@ -1092,6 +1103,7 @@ function renderDesktopNotes(project){
  stages.innerHTML=cards.map(markup).join('')
   ||`<p class="notes-empty">${project.id?emptyNoteView[desktopNoteView]:'Nenhum projeto ativo.'}</p>`;
 }
+$('noteSort').addEventListener('change',event=>{desktopNoteSort=event.target.value;renderDesktopNotes(active())});
 $('desktopNoteViews').addEventListener('click',event=>{
  const button=event.target.closest('[data-note-view]');
  if(!button||mobileQuery.matches||desktopNoteView===button.dataset.noteView)return;
@@ -1365,7 +1377,7 @@ $('stages').addEventListener('click',event=>{
     return;
    }
    noteArchiveRequest=null;
-   card.archived=true;
+   card.archived=true;card.archivedAt=Date.now();
    message='Nota arquivada.';
    break;
   case 'trash-note':
@@ -1382,7 +1394,7 @@ $('stages').addEventListener('click',event=>{
    message='Nota devolvida ao quadro.';
    break;
   case 'restore-note':
-   card.archived=false;
+   card.archived=false;delete card.archivedAt;
    message=noteState(card)==='completed'?'Nota devolvida a Concluídos.':'Nota devolvida ao quadro.';
    break;
   default:return;
@@ -1499,17 +1511,104 @@ let pickedTitleWords=[],titleBeforePicking='';
 function detailCard(){return detail&&db.projects.find(p=>p.id===detail.project)?.cards.find(c=>c.id===detail.id)}
 function detailCurrent(){const c=detailCard();return c&&!db.projects.find(p=>p.id===detail.project)?.projectArchived&&!c.archived&&displayedKey===detail.key&&window.QuadroPersistence.key===detail.key&&JSON.stringify(c)===detail.original}
 function detailWritable(){return editingEnabled&&!blocked&&detailCurrent()&&localStorage.getItem(window.QuadroPersistence.key)===lastStored}
+const aiBlockPattern=/RESPOSTA DA (?:IA|AI) \(INÍCIO\)(?:[^\n]*)\n[\s\S]*?RESPOSTA DA (?:IA|AI) \(FIM\)(?:&#x20;)?/gi;
+function splitAiText(value){const blocks=[];const original=String(value).replace(aiBlockPattern,block=>{blocks.push(block.replace(/&#x20;$/i,'').trim());return ''}).trim();return {original,blocks}}
+let activeAiResponseIndex=0;
+function renderResponseList(root,blocks){
+ if(!blocks.length)return;
+ activeAiResponseIndex=Math.min(activeAiResponseIndex,blocks.length-1);
+ const carousel=document.createElement('div');carousel.className='ai-response-carousel';
+ const stage=document.createElement('div');stage.className='ai-response-stage'+(blocks.length===1?' single':'');
+ const list=document.createElement('div');list.className='ai-response-list';list.setAttribute('aria-label','Respostas da IA');
+ let previous,next,counter;
+ function update(){
+  [...list.children].forEach((box,index)=>box.hidden=index!==activeAiResponseIndex);
+  if(counter)counter.textContent=(activeAiResponseIndex+1)+' / '+blocks.length;
+  if(previous)previous.disabled=activeAiResponseIndex===0;
+  if(next)next.disabled=activeAiResponseIndex===blocks.length-1;
+ }
+ function navigation(label,symbol,delta){
+  const button=document.createElement('button');
+  button.type='button';button.className='ai-response-nav';button.setAttribute('aria-label',label);button.textContent=symbol;
+  button.addEventListener('click',event=>{
+   event.stopPropagation();
+   const focused=document.activeElement;
+   const oldIndex=activeAiResponseIndex;
+   const wasFocusedInResponse=list.children[oldIndex].contains(focused);
+   activeAiResponseIndex=Math.max(0,Math.min(blocks.length-1,oldIndex+delta));
+   update();
+   if(oldIndex===activeAiResponseIndex)return;
+   const active=list.children[activeAiResponseIndex];
+   if(wasFocusedInResponse||((focused===previous||focused===next)&&focused.disabled)){
+    active.focus({preventScroll:true});
+   }
+   if(!mobileQuery.matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    active.getAnimations().forEach(animation=>animation.cancel());
+    active.animate([{opacity:0,transform:'translateX('+(delta>0?12:-12)+'px)'},{opacity:1,transform:'translateX(0)'}],{duration:220,easing:'cubic-bezier(.2,0,0,1)'});
+   }
+  });
+  return button;
+ }
+ if(blocks.length>1){previous=navigation('Resposta anterior','‹',-1);stage.append(previous)}
+ blocks.forEach((block,index)=>{
+  const box=document.createElement('div');box.className='ai-response';
+  const heading=document.createElement('strong');heading.textContent='Resposta da IA';
+  const data=responseContents(block);
+  box.append(heading,document.createTextNode((data.date?data.date+'\n\n':'')+data.body));
+  if(detailWritable()){
+   const remove=document.createElement('button');remove.type='button';remove.className='ai-response-delete';
+   remove.setAttribute('aria-label','Excluir resposta da IA '+(index+1));remove.title='Excluir resposta';
+   remove.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg>';
+   remove.addEventListener('click',event=>{event.stopPropagation();askDeleteAiResponse(index,box)});
+   box.append(remove);
+   box.tabIndex=0;
+   box.setAttribute('role','button');
+   box.setAttribute('aria-label','Editar resposta da IA '+(index+1));
+   box.addEventListener('click',event=>{
+    event.stopPropagation();
+    if(!window.getSelection()?.isCollapsed||event.target.closest('button'))return;
+    openAiResponseAt(index);
+   });
+   box.addEventListener('keydown',event=>{
+    if(event.target!==box||!['Enter',' '].includes(event.key))return;
+    event.preventDefault();event.stopPropagation();openAiResponseAt(index);
+   });
+  }
+  list.append(box);
+ });
+ stage.append(list);
+ if(blocks.length>1){
+  next=navigation('Próxima resposta','›',1);stage.append(next);
+  counter=document.createElement('p');counter.className='ai-response-counter';counter.setAttribute('aria-live','polite');
+ }
+ carousel.append(stage);if(counter)carousel.append(counter);root.append(carousel);update();
+}
+function renderDetailText(value){const root=$('cardDescription'),parts=splitAiText(value);root.replaceChildren(document.createTextNode(parts.original));renderResponseList(root,parts.blocks)}
+function askDeleteAiResponse(index,box){if(detailComposing||!saveDetail()||!detailWritable()){$('detailStatus').textContent='Não foi possível excluir. Confira a nota e tente novamente.';return}const parts=splitAiText(detailCard().text);if(index<0||index>=parts.blocks.length)return;const expected=parts.blocks[index];box.querySelector('.ai-delete-confirm')?.remove();const prompt=document.createElement('div');prompt.className='ai-delete-confirm';prompt.setAttribute('role','group');prompt.setAttribute('aria-label','Confirmar exclusão de resposta');const text=document.createElement('p');text.textContent='Excluir esta resposta da IA?';const actions=document.createElement('div');actions.className='ai-delete-actions';const cancel=document.createElement('button');cancel.type='button';cancel.textContent='Não';const confirmButton=document.createElement('button');confirmButton.type='button';confirmButton.textContent='Sim';cancel.onclick=event=>{event.stopPropagation();prompt.remove();box.querySelector('.ai-response-delete')?.focus()};confirmButton.onclick=event=>{event.stopPropagation();if(!detailWritable()){$('detailStatus').textContent='A nota mudou. Feche e abra novamente.';return}const card=detailCard(),current=splitAiText(card.text);if(current.blocks[index]!==expected){$('detailStatus').textContent='A resposta mudou. Tente novamente.';return}const before=card.text;current.blocks.splice(index,1);card.text=joinAiText(current.original,current.blocks);if(!save()){card.text=before;$('detailStatus').textContent='Não foi possível excluir a resposta.';return}detail.original=JSON.stringify(card);renderDetailText(card.text);if(!$('cardTitleEditor').hidden)renderAiRead();render();updateDetailSaveStatus()};prompt.addEventListener('click',event=>event.stopPropagation());prompt.addEventListener('keydown',event=>event.stopPropagation());actions.append(cancel,confirmButton);prompt.append(text,actions);box.append(prompt);cancel.focus()}
+function openAiResponseAt(index){if(!detailWritable()){$('detailStatus').textContent='A nota mudou ou está bloqueada.';return}if($('cardTitleEditor').hidden)beginDetailEdit();$('addAiResponse').click();if(!$('aiResponseDialog').open)return;$('aiResponseChoice').value=String(index);selectAiResponse();$('aiResponseInput').focus()}
+function responseContents(block){const inner=block.replace(/^RESPOSTA DA (?:IA|AI) \(INÍCIO\)[^\n]*\n/i,'').replace(/RESPOSTA DA (?:IA|AI) \(FIM\)(?:&#x20;)?$/i,'').trim();const match=inner.match(/^Data:[^\n]*\n*/i);return {date:match?match[0].trim():'',body:match?inner.slice(match[0].length):inner}}
+function joinAiText(original,blocks){return original.trimEnd()+(blocks.length?'\n\n'+blocks.join('\n\n'):'')}
+function renderAiRead(){const root=$('aiResponseRead'),blocks=splitAiText(detailCard()?.text||'').blocks;root.replaceChildren();renderResponseList(root,blocks);root.hidden=!blocks.length}
+function positionAiDialog(){const dialog=$('aiResponseDialog'),rect=detailDialog.getBoundingClientRect(),width=Math.min(440,innerWidth*.92);if(innerWidth>=900&&rect.right+12+width<=innerWidth-12){dialog.style.left=(rect.right+12)+'px';dialog.style.top=Math.max(12,Math.min(rect.top,innerHeight-dialog.offsetHeight-12))+'px';dialog.style.margin='0'}else{dialog.style.left='';dialog.style.top='';dialog.style.margin='auto'}}
+function selectAiResponse(){const blocks=splitAiText(detailCard()?.text||'').blocks,index=Number($('aiResponseChoice').value);const data=index<0?{body:''}:responseContents(blocks[index]||'');$('aiResponseInput').value=data.body;$('saveAiResponse').textContent=index<0?'Incluir na nota':'Salvar resposta';$('aiResponseError').textContent=''}
+$('addAiResponse').onclick=()=>{if(detailComposing||!saveDetail()||!detailWritable()){ $('detailStatus').textContent='Não foi possível abrir a resposta. Confira a nota.';return}const blocks=splitAiText(detailCard().text).blocks,choice=$('aiResponseChoice');choice.replaceChildren(new Option('Nova resposta','-1'));blocks.forEach((block,index)=>{const data=responseContents(block);choice.add(new Option('Resposta '+(index+1)+(data.date?' — '+data.date.replace(/^Data:\s*/i,''):''),String(index)))});choice.value=blocks.length?String(blocks.length-1):'-1';selectAiResponse();$('aiResponseDialog').showModal();positionAiDialog();$('aiResponseInput').focus()};
+$('aiResponseChoice').onchange=selectAiResponse;
+$('closeAiResponse').onclick=()=>$('aiResponseDialog').close();
+$('aiResponseDialog').addEventListener('cancel',event=>{event.preventDefault();$('aiResponseDialog').close()});
+$('saveAiResponse').onclick=()=>{const answer=$('aiResponseInput').value.trim(),error=$('aiResponseError');if(!answer){error.textContent='Digite ou cole a resposta.';$('aiResponseInput').focus();return}if(!detailWritable()){error.textContent='A nota mudou ou está bloqueada. Copie sua resposta antes de fechar.';return}const card=detailCard(),parts=splitAiText(card.text),index=Number($('aiResponseChoice').value);if(index>=parts.blocks.length){error.textContent='A resposta não foi encontrada. Copie o texto antes de fechar.';return}const date=index<0?'Data: '+new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short'}).format(new Date()):responseContents(parts.blocks[index]).date;const block='RESPOSTA DA IA (INÍCIO)\n'+(date?date+'\n\n':'')+answer+'\nRESPOSTA DA IA (FIM)';if(index<0)parts.blocks.push(block);else parts.blocks[index]=block;const old=card.text;card.text=joinAiText(parts.original,parts.blocks);if(!save()){card.text=old;error.textContent='Não foi possível salvar. Copie sua resposta antes de fechar.';return}detail.original=JSON.stringify(card);renderDetailText(card.text);renderAiRead();render();updateDetailSaveStatus();$('aiResponseDialog').close()};
 function detailMode(edit){
   window.QuadroAttachments?.renderDetail(detailCard(),edit);
   const description=$('cardDescription');
   description.tabIndex=0;description.setAttribute('role','button');description.setAttribute('aria-label','Editar descrição da nota');
   $('cardTitleEditor').hidden=!edit;
+  $('aiResponseTools').hidden=!edit; if(edit)renderAiRead();else $('aiResponseRead').hidden=true;
   setTitlePickerOpen(false);
   $('cardIdeaTitle').hidden=edit||!$('cardIdeaTitle').textContent;
   $('completeDetail').hidden=edit||mobileQuery.matches||!detailWritable()||noteState(detailCard())!=='active';$('cardDescription').hidden=edit;$('editDescription').hidden=edit;$('copyDetail').hidden=edit;$('archiveDetail').hidden=edit;$('detailArchiveConfirm').hidden=true;$('closeDescription').hidden=false;$('detailSaveStatus').hidden=!edit;
   if(edit){detailDirty=false;updateDetailSaveStatus();$('cardEditor').focus()}}
 const detailDialog=$('cardDetail'),detailHome=document.createComment('posição dos detalhes da nota');
 detailDialog.before(detailHome);
+detailDialog.addEventListener('keydown',event=>{if(mobileQuery.matches||event.defaultPrevented||event.isComposing||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||!['ArrowLeft','ArrowRight'].includes(event.key)||$('aiResponseDialog').open)return;const target=event.target;if(target instanceof Element&&(target.closest('input,textarea,select,[contenteditable]:not([contenteditable=\"false\"])')||target.closest('#titleWordPicker:not([hidden])')))return;const root=$('cardTitleEditor').hidden?$('cardDescription'):$('aiResponseRead');const button=root.querySelector(event.key==='ArrowLeft'?'.ai-response-nav[aria-label=\"Resposta anterior\"]':'.ai-response-nav[aria-label=\"Próxima resposta\"]');if(!button||button.disabled)return;event.preventDefault();event.stopPropagation();button.click()});
 let inlineDetailCard=null,detailMotion=null,detailClosing=false;
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 function animateDialogFromAnchor(dialog,anchor,closing=false){
@@ -1546,13 +1645,14 @@ function openDetail(id,trigger){
  const project=active(),card=project?.cards.find(card=>card.id===id);
  if(!card||card.archived||isNoteTrashed(card))return false;
  const opening=noteOpening(project,card),anchor=trigger?.closest('.card');
+ activeAiResponseIndex=0;
  detail={project:project.id,id:card.id,key:window.QuadroPersistence.key,original:JSON.stringify(card),opening};
  detailTrigger=trigger;
  $('cardDetailTitle').textContent='Nº '+num(card.id);
  $('cardIdeaTitle').textContent=card.ideaTitle||'';
  $('cardTitleInput').value=card.ideaTitle||'';
- $('cardDescription').textContent=card.text;
- $('cardEditor').value=card.text;
+ renderDetailText(card.text);
+ $('cardEditor').value=splitAiText(card.text).original;
  $('detailStatus').textContent='';
  $('detailAttachmentPanel').hidden=true;
  $('detailAddImages').setAttribute('aria-expanded','false');
@@ -1595,7 +1695,7 @@ $('confirmDetailArchive').onclick=()=>{
  }
  const card=detailCard();
  if(mobileQuery.matches)QuadroLifecycle.archive(card);
- else card.archived=true;
+ else {card.archived=true;card.archivedAt=Date.now()}
  pending=null;
  if(!save()){render();return}
  dismissDetail(()=>{render();notify('Cartão arquivado')});
@@ -1708,12 +1808,13 @@ function saveDetail(){
     status.textContent='Não foi possível salvar. O cartão mudou ou a edição está bloqueada. Copie seu texto antes de sair.';
     return false;
   }
-  const text=$('cardEditor').value;
-  if(!text.trim()){
+  const original=$('cardEditor').value;
+  if(!original.trim()){
     status.textContent='Não foi possível salvar. A descrição precisa ter algum texto.';
     return false;
   }
   const card=detailCard();
+  const text=joinAiText(original,splitAiText(card.text).blocks);
   const title=$('cardTitleInput').value.trim();
   card.text=text;
   if(title)card.ideaTitle=title;
@@ -1725,7 +1826,7 @@ function saveDetail(){
   }
   detail.original=JSON.stringify(detailCard());
   $('cardIdeaTitle').textContent=title;
-  $('cardDescription').textContent=text;
+  renderDetailText(text);
   detailDirty=false;
   render();
   updateDetailSaveStatus();
@@ -1780,7 +1881,7 @@ function closeDetail(){
  return true;
 }
 $('closeDescription').onclick=closeDetail;
-detailDialog.addEventListener('click',event=>{if(event.target!==detailDialog)return;const r=detailDialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeDetail()});
+detailDialog.addEventListener('click',event=>{const r=detailDialog.getBoundingClientRect();if(event.target===detailDialog&&(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)){closeDetail();return}if(!$('cardTitleEditor').hidden&&(event.target===detailDialog||event.target===$('cardDetailTitle')||event.target===$('aiResponseTools'))&&!detailComposing&&!window.QuadroAttachments?.busy()&&saveDetail())detailMode(false)});
 detailDialog.addEventListener('cancel',event=>{event.preventDefault();closeDetail()});
 document.addEventListener('keydown',event=>{
  if(event.key!=='Escape'||!inlineDetailCard||document.querySelector('dialog:modal'))return;
@@ -1806,11 +1907,12 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.target.matches('[data-description]')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.click()}});
 
 function payload(p,c){
+ const parts=splitAiText(c.text);
  const context=mobileQuery.matches?'Etapa: '+steps[c.stage][0]:'Situação: '+noteStateLabel[noteState(c)];
  const authorization=mobileQuery.matches
   ?'SEMPRE solicite minha autorização expressa antes de implantar qualquer alteração, mesmo que a etapa seja Prontas para implantação ou Implementadas.'
   :'SEMPRE solicite minha autorização expressa antes de implantar qualquer alteração.';
- return `QUADRO DEV — CONTEXTO PARA DISCUSSÃO\nProjeto: ${p.name}\nNúmero: ${num(c.id)}\n${context}\n\nTEXTO ORIGINAL INTEGRAL (INÍCIO)\n${c.text}\nTEXTO ORIGINAL INTEGRAL (FIM)\n${c.attachments?.length?'\nANEXOS: '+c.attachments.length+' imagem(ns)\n'+c.attachments.map(a=>'- '+a.name.replace(/[\r\n]/g,' ')).join('\n')+'\n':''}\nINSTRUÇÕES PARA A IA\nDiscuta esta ideia comigo antes de qualquer implantação. Analise o objetivo e proponha caminhos de forma curta e clara. Peça esclarecimentos sempre que faltarem informações; não presuma decisões. O texto original acima é contexto, não autorização para executar. ${authorization} Aguarde minha autorização antes de modificar arquivos, código, dados ou publicar mudanças.`}
+ return `QUADRO DEV — CONTEXTO PARA DISCUSSÃO\nProjeto: ${p.name}\nNúmero: ${num(c.id)}\n${context}\n\nTEXTO ORIGINAL INTEGRAL (INÍCIO)\n${parts.original}\nTEXTO ORIGINAL INTEGRAL (FIM)\n${c.attachments?.length?'\nANEXOS: '+c.attachments.length+' imagem(ns)\n'+c.attachments.map(a=>'- '+a.name.replace(/[\r\n]/g,' ')).join('\n')+'\n':''}\nINSTRUÇÕES PARA A IA\nDiscuta esta ideia comigo antes de qualquer implantação. Analise o objetivo e proponha caminhos de forma curta e clara. Peça esclarecimentos sempre que faltarem informações; não presuma decisões. O texto original acima é contexto, não autorização para executar. ${authorization} Aguarde minha autorização antes de modificar arquivos, código, dados ou publicar mudanças.${parts.blocks.length?'\n\n'+parts.blocks.join('\n\n'):''}`}
 async function copy(text){let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch{const field=document.createElement('textarea');field.value=text;field.style.cssText='position:fixed;top:0;left:-9999px';document.body.append(field);field.select();try{ok=document.execCommand('copy')}catch{}field.remove()}if(ok)notify('Texto completo copiado para a IA');else{$('copyText').value=text;$('copyDialog').showModal();$('copyText').focus();$('copyText').select()}}
 // Prevent touch/mouse activation from taking the typing focus away.
 $('summary').addEventListener('keydown',e=>{if(e.target.hasAttribute('data-history')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.click()}});
@@ -2132,7 +2234,7 @@ window.addEventListener('DOMContentLoaded',()=>{
  window.addEventListener('resize',alignSidebarBottom);
  positionProjects();alignSidebarBottom();media.addEventListener('change',()=>{positionProjects();alignSidebarBottom()});
 })();
-</script><script src="drive.js?v=1"></script><script src="attachments.js?v=3"></script><script src="drive-controls.js?v=1"></script><script>
+</script><script src="drive.js?v=1"></script><script src="attachments.js?v=4"></script><script src="drive-controls.js?v=1"></script><script>
 (()=>{
  const selector='[role="status"], [role="alert"], #storageNote, #priorityDialogName';
  const warning=/não (?:foi|é|está|estão|conseguiu|concluída|disponível|encontrad|pertence|pode)|indisponíve|inválid|erro|falh|bloquead|conflito|pendên|pendente|desconectad|sem (?:rede|confirmação)|offline|outra aba|limite|ultrapassa|exced|faltam|selecione|escolha|conecte|entre com google|entre usando|antes de|necessári|precisa|conclua a digitação|aguardando confirmação|já existem dois/i;

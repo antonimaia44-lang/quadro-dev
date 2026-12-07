@@ -424,10 +424,16 @@
   }
 
   function selectViewerImage(items, index) {
+    renameState = null;
     const ref = items[index];
     viewer = { ref, items, index };
     $('attachmentTitle').textContent = ref.name;
-    $('attachmentRename').hidden = !(ref.blob || (board.detailCard()?.attachments?.some(item => item.id === ref.id) && board.canEditDetail(board.editContext())));
+    $('attachmentNameReadonly').textContent = ref.name;
+    const canRename = Boolean(ref.blob || (board.detailCard()?.attachments?.some(item => item.id === ref.id) && board.canEditDetail(board.editContext())));
+    $('attachmentViewer').setAttribute('aria-labelledby', canRename ? 'attachmentTitle' : 'attachmentNameReadonly');
+    $('attachmentNameControl').hidden = !canRename;
+    $('attachmentNameReadonly').hidden = canRename;
+    $('attachmentNameInput').hidden = true;
     $('attachmentNavigation').hidden = items.length < 2;
     $('attachmentPrevious').disabled = index === 0;
     $('attachmentNext').disabled = index === items.length - 1;
@@ -448,13 +454,16 @@
     if (event.key === 'ArrowLeft' && !$('attachmentPrevious').disabled) { event.preventDefault(); $('attachmentPrevious').click(); }
     if (event.key === 'ArrowRight' && !$('attachmentNext').disabled) { event.preventDefault(); $('attachmentNext').click(); }
   });
-  $('attachmentRename').onclick = () => {
-    const current = viewer;
-    if (!current || working) return;
-    const proposed = prompt('Novo nome do anexo:', current.ref.name);
-    if (proposed === null) return;
-    const name = proposed.trim();
-    if (!name || name.length > 180) { report('attachmentStatus', 'Informe um nome de até 180 caracteres.'); return; }
+  function splitAttachmentName(name) { const match = String(name).match(/^(.*)(\.[^.\/\\]+)$/); return match && match[1] ? {base: match[1], extension: match[2]} : {base: String(name), extension: ''}; }
+  let renameState = null;
+  function cancelAttachmentRename() { renameState = null; $('attachmentNameInput').hidden = true; if (viewer) $('attachmentNameControl').hidden = false; }
+  $('attachmentNameControl').onclick = () => { if (!viewer || working) return; const parts = splitAttachmentName(viewer.ref.name); renameState = {viewer, extension: parts.extension}; const input = $('attachmentNameInput'); input.value = parts.base; $('attachmentNameControl').hidden = true; input.hidden = false; input.focus(); input.select(); };
+  function saveAttachmentRename() {
+    const state = renameState, current = viewer;
+    if (!state || state.viewer !== current || !current || working) return;
+    const base = $('attachmentNameInput').value.trim();
+    const name = base + state.extension;
+    if (!base || name.length > 180) { report('attachmentStatus', 'Informe um nome de até 180 caracteres.'); $('attachmentNameInput').focus(); return; }
     if (current.ref.blob) {
       current.ref.name = name;
       if (draft.includes(current.ref)) renderDraft();
@@ -471,9 +480,13 @@
     }
     current.ref.name = name;
     $('attachmentTitle').textContent = name;
+    $('attachmentNameReadonly').textContent = name;
     $('attachmentImage').alt = name;
+    cancelAttachmentRename();
     report('attachmentStatus', 'Nome atualizado no Quadro Dev.');
-  };
+  }
+  $('attachmentNameInput').addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); saveAttachmentRename(); } else if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); cancelAttachmentRename(); $('attachmentNameControl').focus(); } });
+  $('attachmentNameInput').addEventListener('blur', () => { if (renameState) saveAttachmentRename(); });
 
   $('attachmentConnect').onclick = async () => {
     const current = viewer;
@@ -487,7 +500,7 @@
   };
 
   $('attachmentClose').onclick = () => $('attachmentViewer').close();
-  $('attachmentViewer').addEventListener('close', () => { viewer = null; closeViewerImage(); });
+  $('attachmentViewer').addEventListener('close', () => { renameState = null; viewer = null; closeViewerImage(); });
   $('attachmentZoom').onclick = () => {
     const zoomed = $('attachmentViewport').classList.toggle('is-zoomed');
     $('attachmentZoom').textContent = zoomed ? 'Ajustar à tela' : 'Ampliar imagem';
