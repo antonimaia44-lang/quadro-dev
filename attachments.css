@@ -278,11 +278,15 @@ body #drivePanel .drive-actions #driveConnect{padding:6px 0}
     --preview-height:124px;
     --slot-width:clamp(70px,calc(100vw - 264px),96px);
     --action-width:calc(var(--slot-width) * .81);
-    --panel-offset:calc(3px + 44px + 6.3px); /* clip inset + button width + gap */
+    --panel-offset:calc(3px + 44px); /* Keep the entire clip button accessible. */
     bottom:2px;right:var(--panel-offset);padding:8px;gap:7px 8px;border-radius:11px;
     width:min(calc(18px + var(--slot-width) + (var(--slots, 1) - 1) * 104px),calc(100% - var(--panel-offset)))
   }
   #captureInputWrap #captureAttachmentPanel[data-slots="1"],#detailEditorWrap #detailAttachmentPanel[data-slots="1"]{width:calc(18px + var(--action-width))}
+  /* Use the capture padding up to the board margin when all three columns are visible. */
+  #captureInputWrap #captureAttachmentPanel[data-slots="3"]{
+    width:min(354px,calc(100% + 17px - var(--panel-offset)))
+  }
   /* Reserve the right column for the controls. Only thumbnails share the remaining space. */
   :is(#captureInputWrap,#detailEditorWrap) .attachment-panel[data-slots]:not([data-slots="1"]):has(.paste-image:not([hidden])){
     grid-template-columns:repeat(calc(var(--slots) - 1),minmax(0,1fr)) var(--action-width)
