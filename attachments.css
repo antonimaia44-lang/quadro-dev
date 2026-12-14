@@ -275,13 +275,24 @@ body #drivePanel .drive-actions #driveConnect{padding:6px 0}
 .attachment-panel .paste-image,.image-actions svg{display:none}
 @media(max-width:849px){
   #captureInputWrap #captureAttachmentPanel,#detailEditorWrap #detailAttachmentPanel{
-    bottom:44px;padding:6px 7px;gap:5px 8px;border-radius:11px;
-    width:min(calc(16px + var(--slots, 1) * 82px + (var(--slots, 1) - 1) * 8px),calc(100% - 8px))
+    --preview-height:124px;
+    bottom:2px;right:54px;padding:8px;gap:7px 8px;border-radius:11px;
+    width:min(calc(18px + var(--slots, 1) * 96px + (var(--slots, 1) - 1) * 8px),calc(100% - 54px))
   }
-  .attachment-panel>strong{line-height:17px}
+  .attachment-panel>strong{line-height:18px}
+  /* Keep the heading readable when thumbnails extend over the page title. */
+  @media(max-width:540px){
+    #captureInputWrap #captureAttachmentPanel[data-slots="3"]{--preview-height:98px}
+  }
+  @media(max-width:430px){
+    #captureInputWrap #captureAttachmentPanel[data-slots="2"]{--preview-height:98px}
+  }
+  @media(max-width:345px){
+    #captureInputWrap #captureAttachmentPanel[data-slots="1"]{--preview-height:98px}
+  }
   .attachment-panel .image-actions:has(button:not([hidden])){
     display:grid;grid-template-rows:1fr 1fr;min-width:0;box-sizing:border-box;
-    height:104px;gap:8px
+    height:var(--preview-height);gap:8px
   }
   .image-actions .image-word,#captureInputWrap #captureChooseImage::before,#detailEditorWrap #detailChooseImage::before{display:none}
   #captureInputWrap .image-actions button,#detailEditorWrap .image-actions button,
@@ -290,10 +301,10 @@ body #drivePanel .drive-actions #driveConnect{padding:6px 0}
     padding:0;margin:0;border:1px dashed #89adc4;border-radius:7px;background:#002947;color:#b4def6;font:400 11px/13px system-ui
   }
   #captureInputWrap .image-actions .paste-image,#detailEditorWrap .image-actions .paste-image{border-style:solid}
-  .image-actions svg{display:block;width:24px;height:24px;fill:none;stroke:white;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+  .image-actions svg{display:block;width:clamp(24px,calc(var(--preview-height) - 94px),30px);height:auto;fill:none;stroke:white;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
   .image-actions button:active{box-shadow:inset 0 0 0 60px #ffffff18}
   .image-actions button:focus-visible{outline:2px solid #feff9d;outline-offset:-3px}
-  .attachment-panel .attachment-preview img{height:80px;aspect-ratio:auto}
+  .attachment-panel .attachment-preview img{height:calc(var(--preview-height) - 24px);aspect-ratio:auto}
   .attachment-panel .attachment-preview span{line-height:14px}
 }
 .attachment-preview img[role="button"]{cursor:pointer}
