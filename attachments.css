@@ -277,7 +277,7 @@ body #drivePanel .drive-actions #driveConnect{padding:6px 0}
   #captureInputWrap #captureAttachmentPanel,#detailEditorWrap #detailAttachmentPanel{
     --preview-height:124px;
     --slot-width:clamp(70px,calc(100vw - 264px),96px);
-    --action-width:calc(var(--slot-width) * .9);
+    --action-width:calc(var(--slot-width) * .81);
     --panel-offset:calc(3px + 44px + 6.3px); /* clip inset + button width + gap */
     bottom:2px;right:var(--panel-offset);padding:8px;gap:7px 8px;border-radius:11px;
     width:min(calc(18px + var(--slot-width) + (var(--slots, 1) - 1) * 104px),calc(100% - var(--panel-offset)))
