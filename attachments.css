@@ -281,16 +281,16 @@ body #drivePanel .drive-actions #driveConnect{padding:6px 0}
   .attachment-panel>strong{line-height:17px}
   .attachment-panel .image-actions:has(button:not([hidden])){
     display:grid;grid-template-rows:1fr 1fr;min-width:0;box-sizing:border-box;
-    height:104px;overflow:hidden;border:1px solid #89adc4;border-radius:8px;background:#002947
+    height:104px;gap:8px
   }
-  .image-actions .image-word,#captureInputWrap #captureChooseImage::before,#detailEditorWrap #detailChooseImage::before{display:none}
+  .image-actions button>span,#captureInputWrap #captureChooseImage::before,#detailEditorWrap #detailChooseImage::before{display:none}
   #captureInputWrap .image-actions button,#detailEditorWrap .image-actions button,
   #captureInputWrap #captureChooseImage,#detailEditorWrap #detailChooseImage{
-    display:grid;place-items:center;align-content:center;gap:2px;width:100%;min-width:0;min-height:0;
-    padding:0;margin:0;border:0;border-radius:0;background:transparent;color:#b4def6;font:400 11px/13px system-ui
+    display:grid;place-items:center;width:100%;min-width:0;min-height:0;box-sizing:border-box;
+    padding:0;margin:0;border:1px dashed #89adc4;border-radius:7px;background:#002947
   }
-  #captureInputWrap .image-actions .paste-image,#detailEditorWrap .image-actions .paste-image{border-top:1px solid #89adc4}
-  .image-actions svg{display:block;width:25px;height:25px;fill:none;stroke:white;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+  #captureInputWrap .image-actions .paste-image,#detailEditorWrap .image-actions .paste-image{border-style:solid}
+  .image-actions svg{display:block;width:30px;height:30px;fill:none;stroke:white;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
   .image-actions button:active{box-shadow:inset 0 0 0 60px #ffffff18}
   .image-actions button:focus-visible{outline:2px solid #feff9d;outline-offset:-3px}
   .attachment-panel .attachment-preview img{height:80px;aspect-ratio:auto}
