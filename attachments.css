@@ -271,25 +271,30 @@ body #drivePanel .drive-actions #driveConnect{padding:6px 0}
 #captureInputWrap .attachment-panel,#detailEditorWrap .attachment-panel{width:min(calc(24px + var(--slots, 1) * 82px + (var(--slots, 1) - 1) * 8px),calc(100% - 8px));grid-template-columns:repeat(var(--slots, 1),minmax(0,1fr))}
 .attachment-panel[data-slots="2"]{--slots:2}
 .attachment-panel[data-slots="3"]{--slots:3}
-.attachment-panel .paste-image{display:none}
+.attachment-panel .image-actions{display:contents}
+.attachment-panel .paste-image,.image-actions svg{display:none}
 @media(max-width:849px){
-  #captureInputWrap #captureAttachmentPanel{padding-block:8px}
-  #captureAttachmentPanel:not([data-slots="1"])>strong{position:absolute;clip-path:inset(50%)}
-  #captureAttachmentPanel[data-slots="3"]:has(.paste-image:not([hidden])) .attachment-preview{grid-row:1/span 2}
-  .attachment-panel[data-slots="1"]{--slots:2}
-  .attachment-panel[data-slots="2"]{--slots:3}
-  #captureInputWrap #capturePasteImage,#detailEditorWrap #detailPasteImage{
-    display:grid;place-items:center;align-content:center;gap:6px;min-width:0;min-height:76px;
-    margin:0;padding:6px;border:1px solid #7a9aaf;border-radius:7px;background:#002947;color:#fff;font-size:12px
+  #captureInputWrap #captureAttachmentPanel,#detailEditorWrap #detailAttachmentPanel{
+    bottom:44px;padding:6px 7px;gap:5px 8px;border-radius:11px;
+    width:min(calc(16px + var(--slots, 1) * 82px + (var(--slots, 1) - 1) * 8px),calc(100% - 8px))
   }
-  .attachment-panel .paste-image::before{
-    content:'';width:20px;height:20px;
-    background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linejoin='round'%3E%3Crect x='8' y='2' width='8' height='5' rx='2'/%3E%3Cpath d='M8 4H5v18h14V4h-3M8 12h8M8 16h6'/%3E%3C/svg%3E")
+  .attachment-panel>strong{line-height:17px}
+  .attachment-panel .image-actions:has(button:not([hidden])){
+    display:grid;grid-template-rows:1fr 1fr;min-width:0;box-sizing:border-box;
+    height:104px;overflow:hidden;border:1px solid #89adc4;border-radius:8px;background:#002947
   }
-  .attachment-panel[data-slots="3"]:has(.paste-image:not([hidden])) .attachment-preview{grid-row:2/span 2}
-  #captureInputWrap #captureAttachmentPanel[data-slots="3"]>button:not([hidden]),
-  #detailEditorWrap #detailAttachmentPanel[data-slots="3"]>button:not([hidden]){min-height:44px;font-size:12px}
-  .attachment-panel[data-slots="3"]>button::before{display:none}
+  .image-actions .image-word,#captureInputWrap #captureChooseImage::before,#detailEditorWrap #detailChooseImage::before{display:none}
+  #captureInputWrap .image-actions button,#detailEditorWrap .image-actions button,
+  #captureInputWrap #captureChooseImage,#detailEditorWrap #detailChooseImage{
+    display:grid;place-items:center;align-content:center;gap:2px;width:100%;min-width:0;min-height:0;
+    padding:0;margin:0;border:0;border-radius:0;background:transparent;color:#b4def6;font:400 11px/13px system-ui
+  }
+  #captureInputWrap .image-actions .paste-image,#detailEditorWrap .image-actions .paste-image{border-top:1px solid #89adc4}
+  .image-actions svg{display:block;width:25px;height:25px;fill:none;stroke:white;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+  .image-actions button:active{box-shadow:inset 0 0 0 60px #ffffff18}
+  .image-actions button:focus-visible{outline:2px solid #feff9d;outline-offset:-3px}
+  .attachment-panel .attachment-preview img{height:80px;aspect-ratio:auto}
+  .attachment-panel .attachment-preview span{line-height:14px}
 }
 .attachment-preview img[role="button"]{cursor:pointer}
 .attachment-preview img[role="button"]:focus-visible{outline:2px solid #feff9d;outline-offset:-3px}
