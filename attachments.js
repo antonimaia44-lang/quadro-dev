@@ -132,8 +132,8 @@
     $('captureAttachmentPanel').dataset.slots = Math.min(maxCount, draft.length + 1);
     resizeAttachments($('captureInputWrap'), list);
     $('captureAddImages').disabled = working;
-    $('captureChooseImage').disabled = working || draft.length >= maxCount;
-    $('captureChooseImage').hidden = draft.length >= maxCount;
+    $('capturePasteImage').disabled = $('captureChooseImage').disabled = working || draft.length >= maxCount;
+    $('capturePasteImage').hidden = $('captureChooseImage').hidden = draft.length >= maxCount;
     $('captureAttachmentCount').textContent = String(draft.length);
     $('captureAttachmentCount').hidden = !draft.length;
   }
@@ -171,6 +171,7 @@
     working = true;
     $('driveBackup').disabled = $('driveRestore').disabled = true;
     $('captureAddImages').disabled = $('detailAddImages').disabled = true;
+    $('capturePasteImage').disabled = $('detailPasteImage').disabled = true;
     $('captureChooseImage').disabled = $('detailChooseImage').disabled = true;
     report(statusId, message);
     window.dispatchEvent(new Event('quadro-drive-change'));
@@ -265,8 +266,8 @@
     $('detailAttachments').hidden = !card || !refs.length || edit;
     $('detailAddImages').hidden = !edit;
     $('detailAddImages').disabled = working;
-    $('detailChooseImage').disabled = working || refs.length + editQueue.length >= maxCount;
-    $('detailChooseImage').hidden = refs.length + editQueue.length >= maxCount;
+    $('detailPasteImage').disabled = $('detailChooseImage').disabled = working || refs.length + editQueue.length >= maxCount;
+    $('detailPasteImage').hidden = $('detailChooseImage').hidden = refs.length + editQueue.length >= maxCount;
     $('detailRetryImages').hidden = !editQueue.length;
     $('detailRetryImages').disabled = working;
     $('detailAttachmentCount').textContent = String(refs.length + editQueue.length);
@@ -376,6 +377,47 @@
       else addDetailFiles(Array.from(event.dataTransfer.files));
     });
   }
+  async function pasteImage(which) {
+    const button = $(which + 'PasteImage');
+    const panel = $(which + 'AttachmentPanel');
+    const status = which + 'ImageStatus';
+    const context = editContext;
+    const key = window.QuadroPersistence.key;
+    const current = () => !panel.hidden && key === window.QuadroPersistence.key &&
+      (which === 'capture' ? board.writable() : editing && board.canEditDetail(context));
+    if (working || button.disabled || !current()) return;
+    if (!navigator.clipboard?.read) {
+      report(status, 'Este navegador não permite ler imagens aqui. Use Adicionar imagem.');
+      return;
+    }
+    button.disabled = true;
+    try {
+      const items = await navigator.clipboard.read();
+      const files = [];
+      for (const item of items) {
+        const type = item.types.find(t => types.has(t));
+        if (!type) continue;
+        const blob = await item.getType(type);
+        files.push(new File([blob], 'Imagem-' + Date.now() + '-' + (files.length + 1) + '.' + type.split('/')[1], { type }));
+      }
+      if (!current() || working) return;
+      if (!files.length) {
+        report(status, 'Copie uma imagem PNG, JPEG ou WebP e toque em Colar imagem novamente.');
+        return;
+      }
+      if (which === 'capture') addCaptureFiles(files);
+      else addDetailFiles(files);
+    } catch (error) {
+      if (current()) report(status, error.name === 'NotAllowedError'
+        ? 'O acesso à área de transferência foi negado. Permita a colagem ou use Adicionar imagem.'
+        : 'Não foi possível colar. Copie a imagem novamente ou use Adicionar imagem.');
+    } finally {
+      button.disabled = working || button.hidden;
+    }
+  }
+  $('capturePasteImage').onclick = () => void pasteImage('capture');
+  $('detailPasteImage').onclick = () => void pasteImage('detail');
+
   document.addEventListener('paste', event => {
     if (event.defaultPrevented || !event.clipboardData) return;
     const files = Array.from(event.clipboardData.files).filter(file => file.type.startsWith('image/'));
