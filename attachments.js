@@ -13,6 +13,7 @@
   let editContext;
   let editing = false;
   let working = false;
+  let uploadingContext = null;
   let connectingPanel = false;
   let viewer;
   let imageUrl;
@@ -149,6 +150,7 @@
 
   async function uploadItems(items) {
     const refs = [];
+    // During an edit, later pastes append to this same array while upload awaits.
     for (const item of items) {
       if (!item.checked) {
         const bitmap = await createImageBitmap(item.blob).catch(() => null);
@@ -324,7 +326,8 @@
     if (!editing || !board.canEditDetail(context) || working) return;
     const currentRefs = board.detailCard().attachments ?? [];
     setFeedback('detail', 'uploading');
-    const uploaded = await operate('detailImageStatus', 'Enviando imagens?', async () => {
+    uploadingContext = context;
+    const uploaded = await operate('detailImageStatus', 'Enviando imagens…', async () => {
       await connectIfNeeded(currentRefs[0]?.owner);
       if (!board.canEditDetail(context)) throw Error('O cartão mudou. Feche e abra a nota novamente.');
       const refs = await uploadItems(editQueue);
@@ -333,6 +336,7 @@
       report('detailImageStatus');
       return true;
     });
+    uploadingContext = null;
     setFeedback('detail', uploaded ? 'success' : 'error');
     if (board.canEditDetail(context)) renderDetail(board.detailCard(), editing);
   }
@@ -353,11 +357,11 @@
     }
   });
   function addDetailFiles(files) {
-    if (!files.length || working || !board.canEditDetail(editContext)) return;
+    if (!files.length || (working && uploadingContext !== editContext) || !board.canEditDetail(editContext)) return;
     try {
       editQueue.push(...fileItems(files, maxCount - (board.detailCard().attachments?.length ?? 0) - editQueue.length));
       renderDetail(editTarget, true);
-      void uploadEdit();
+      if (!working) void uploadEdit();
     } catch (error) { report('detailImageStatus', error.message); }
   }
   for (const which of ['capture', 'detail']) {
@@ -372,6 +376,35 @@
       else addDetailFiles(Array.from(event.dataTransfer.files));
     });
   }
+  document.addEventListener('paste', event => {
+    if (event.defaultPrevented || !event.clipboardData) return;
+    const files = Array.from(event.clipboardData.files).filter(file => file.type.startsWith('image/'));
+    if (!files.length) return;
+
+    const detail = $('cardDetail');
+    const capture = $('captureDialog');
+    const modal = document.querySelector('dialog:modal');
+    if (document.querySelector('dialog:modal:not(#cardDetail):not(#captureDialog)')) return;
+    const inDetail = detail.open && (detail.contains(event.target) ||
+      (!modal && event.target === document.body) || modal === detail);
+    if (inDetail) {
+      if (!board.canEditDetail(editContext) || !$('detailArchiveConfirm').hidden ||
+          (working && uploadingContext !== editContext)) return;
+      event.preventDefault();
+      if (!editing) $('editDescription').click();
+      if (!editing) return;
+      $('detailAttachmentPanel').hidden = false;
+      $('detailAddImages').setAttribute('aria-expanded', 'true');
+      addDetailFiles(files);
+    } else if ((capture.open || $('captureBody').contains(event.target)) &&
+               !$('captureBody').hidden && board.writable() && !working) {
+      event.preventDefault();
+      $('captureAttachmentPanel').hidden = false;
+      $('captureAddImages').setAttribute('aria-expanded', 'true');
+      addCaptureFiles(files);
+    }
+  });
+
   $('detailImages').onchange = event => {
     const files = Array.from(event.target.files);
     event.target.value = '';
