@@ -1827,11 +1827,15 @@ $('pickIdeaTitle').onclick=event=>{
     setTitlePickerOpen(false);
     return;
   }
-  const text=$('cardEditor').value;
+  let inTask=false;
+  const text=$('cardEditor').value.split('\n').filter(line=>{
+    inTask=!!taskMatch(line)||(inTask&&line.startsWith('  '));
+    return !inTask;
+  }).join('\n').trim();
   const words=[...text.matchAll(/[\p{L}\p{N}][\p{L}\p{M}\p{N}+#]*(?:[.'’_-][\p{L}\p{N}][\p{L}\p{M}\p{N}+#]*)*/gu)];
   if(!words.length){
-    status.textContent='Escreva a nota para escolher as palavras do título.';
-    $('cardEditor').focus();
+    status.textContent='Digite o título ou acrescente texto fora das tarefas para escolher palavras.';
+    $('cardTitleInput').focus();
     return;
   }
   titleBeforePicking=$('cardTitleInput').value;
