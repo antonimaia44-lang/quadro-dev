@@ -681,7 +681,17 @@ body{background:#fff;color:#111827}.board{background:#fff;border-radius:8px;padd
 @media(min-width:850px){.notes-heading{position:relative}#noteSortWrap{position:absolute;z-index:1;top:calc(100% + 14px);right:14px;margin:0}.board>#stages:is([data-note-view="completed"],[data-note-view="archived"]){padding-top:66px}}
 
 #cardDetail .ai-response-delete,#cardDetail .ai-response-delete:focus{background:transparent!important;color:#c2d4e0!important;border:0!important}#cardDetail .ai-response-delete:hover,#cardDetail .ai-response-delete:focus-visible{background:#512b32!important;color:#fff!important}#cardDetail .ai-response{cursor:pointer}#cardDetail .ai-response:has(.ai-delete-confirm){min-height:156px}#cardDetail .ai-response:has(.ai-delete-confirm)::after{content:"";position:absolute;inset:0;z-index:2;background:rgba(0,0,0,.6);border-radius:inherit;pointer-events:none}#cardDetail .ai-delete-confirm{position:absolute;z-index:3;top:42px;right:6px;width:max-content;max-width:calc(100% - 12px);margin:0;padding:10px 12px;text-align:center;background:#4a1f28;border:1px solid #a45e65;border-radius:8px;white-space:normal;cursor:default}#cardDetail .ai-delete-confirm p{margin:0 0 8px;font-size:13px}#cardDetail .ai-delete-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#cardDetail .ai-delete-actions button{min-width:0;min-height:32px;padding:5px 12px;margin:0;background:#1c405a;border:1px solid #7a9aaf;color:#fff}#cardDetail .ai-delete-actions button:last-child{background:#ffb7b7;border-color:#ffb7b7;color:#651717}#noteSortWrap{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;color:#c2d4e0;font-size:13px}#noteSort{min-height:38px;padding:6px 10px;background:#1c405a;color:#fff;border:1px solid #7a9aaf;border-radius:8px;font:inherit}
-.note-priority-tools{display:flex;flex-direction:column;gap:10px;margin:16px 0}.note-priority-tools label{display:flex;flex-direction:column;align-items:stretch;gap:6px;color:#c2d4e0;font-size:13px}.note-priority-tools select,.note-priority-select{background:#001c31;color:#fff;border:1px solid #7a9aaf;border-radius:8px;min-height:40px;padding:6px;font:inherit}#stages .card .number[data-priority="alta"],#stages .card .number[data-priority="media"]{display:inline-flex;align-items:center;width:max-content;padding:5px 10px;border-radius:8px;font-weight:600}#stages .card .number[data-priority="alta"]{background:#c73b3b;color:#fff}#stages .card .number[data-priority="media"]{background:#f0cb43;color:#222}#capturePriorityToggle{position:absolute;right:3px;bottom:46px;width:44px;height:44px;min-height:44px;padding:0;border:0;background:transparent;color:#89a8bb;font-size:23px}#capturePriorityToggle[data-level="alta"]{color:#ff8585}#capturePriorityToggle[data-level="media"]{color:#f0cb43}#capturePriorityMenu{position:absolute;z-index:6;right:50px;bottom:68px;transform:translateY(50%);width:112px;padding:6px;background:#123b58;border:1px solid #7a9aaf;border-radius:10px;box-shadow:0 5px 18px #0007}#capturePriorityMenu strong{display:block;padding:3px 8px 6px;color:#fff}#capturePriorityMenu button{display:block;width:100%;min-height:38px;margin:0;padding:9px 8px;font-size:13px;text-align:left;background:transparent;border:0;color:#fff;border-radius:6px}#capturePriorityMenu button:hover,#capturePriorityMenu button:focus-visible{background:#315b76}#capturePriorityMenu button[aria-pressed="true"]::after{content:' ✓';float:right}.priority-heading{color:#c2d4e0;font-size:13px}.priority-row{display:flex;align-items:stretch;gap:4px}.priority-filter{display:flex;gap:0;flex:3;min-width:0}.priority-filter button{flex:1;min-width:0;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 2px;background:transparent;border:1px solid transparent;color:#c2d4e0;font-size:12px}.priority-filter button:hover,.priority-filter button:focus-visible,.priority-filter button[aria-pressed="true"]{background:#1c405a;border-color:#7a9aaf;color:#fff}.sidebar-flag{font:28px/1 system-ui,sans-serif}.flag-high{color:#e24d4d}.flag-medium{color:#f1cf42}.flag-low{color:#1c4d70;-webkit-text-stroke:1px white;paint-order:stroke fill}#capturePriorityConflict{width:min(92vw,430px);max-width:92vw;padding:20px;background:#123b58;color:#fff;border:1px solid #51718a;border-radius:16px;box-shadow:none}#capturePriorityConflict::backdrop{background:rgba(0,0,0,.65);backdrop-filter:none}#capturePriorityConflict h2{margin:0 0 10px;font-size:18px}#capturePriorityConflict p{line-height:1.5;margin:0 0 16px}#capturePriorityConflict .conflict-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}#capturePriorityConflict button{min-height:44px;margin:0;background:#1c405a;border:1px solid #7a9aaf;color:#fff}#capturePriorityConflict #confirmWrittenPriority{background:#feff9d;border-color:#feff9d;color:#004980}#captureInputWrap #ideaHighlightViewport{display:none;position:absolute;z-index:0;overflow:hidden;pointer-events:none;background:#001c31;color:#fff;white-space:pre-wrap;overflow-wrap:break-word}#captureInputWrap.has-written-priority #ideaHighlightViewport{display:block}#captureInputWrap.has-written-priority #idea{position:relative;z-index:1;background:transparent!important;color:transparent!important;caret-color:#fff}#captureInputWrap.has-written-priority #idea::selection{background:#617f9b;color:transparent}#captureInputWrap #ideaHighlightText{box-sizing:border-box;min-height:100%;white-space:pre-wrap;overflow-wrap:break-word}#captureInputWrap #ideaHighlightText mark{padding:0;background:transparent;font:inherit;font-style:italic;text-decoration:underline;text-underline-offset:2px}#captureInputWrap #ideaHighlightText mark.high{color:#ff8585}#captureInputWrap #ideaHighlightText mark.medium{color:#f4d650}#captureInputWrap #capturePriorityToggle,#captureInputWrap #captureAddImages{z-index:2}@media(forced-colors:active){#captureInputWrap.has-written-priority #ideaHighlightViewport{display:none}#captureInputWrap.has-written-priority #idea{color:CanvasText!important;caret-color:auto}}#detailEditorWrap #detailPriorityToggle{position:absolute;right:3px;bottom:46px;width:44px;height:44px;min-height:44px;padding:0;margin:0;border:0;background:transparent;color:#89a8bb;font-size:23px;z-index:2}#detailEditorWrap #detailPriorityToggle[data-level="alta"]{color:#ff8585}#detailEditorWrap #detailPriorityToggle[data-level="media"]{color:#f0cb43}#detailPriorityMenu{position:absolute;z-index:6;right:50px;bottom:68px;transform:translateY(50%);width:112px;padding:6px;background:#123b58;border:1px solid #7a9aaf;border-radius:10px;box-shadow:0 5px 18px #0007}#detailPriorityMenu strong{display:block;padding:3px 8px 6px;color:#fff}#detailPriorityMenu button{display:block;width:100%;min-height:38px;margin:0;padding:9px 8px;font-size:13px;text-align:left;background:transparent;border:0;color:#fff;border-radius:6px}#detailPriorityMenu button:hover,#detailPriorityMenu button:focus-visible{background:#315b76}#detailPriorityMenu button[aria-pressed="true"]::after{content:' ✓';float:right}</style><link rel="stylesheet" href="attachments.css?v=14"></head><body><main class="shell"><aside class="project-sidebar" id="projectSidebar" aria-label="Projetos"><div class="sidebar-title">Quadro Dev</div><div class="note-priority-tools" id="notePriorityTools"><span class="priority-heading">Prioridade</span><div class="priority-row"><div class="priority-filter" role="group" aria-label="Filtrar por prioridade"><button type="button" data-filter-priority="alta" aria-pressed="false" title="Filtrar alta; clique novamente para mostrar todas"><span class="sidebar-flag flag-high" aria-hidden="true">⚑</span><span>Alta</span></button><button type="button" data-filter-priority="media" aria-pressed="false" title="Filtrar média; clique novamente para mostrar todas"><span class="sidebar-flag flag-medium" aria-hidden="true">⚑</span><span>Média</span></button><button type="button" data-filter-priority="baixa" aria-pressed="false" title="Filtrar baixa; clique novamente para mostrar todas"><span class="sidebar-flag flag-low" aria-hidden="true">⚑</span><span>Baixa</span></button></div></div></div></aside><section class="board"><header><div><h1>Quadro Dev <span class="version-label">v3</span></h1></div></header>
+.note-priority-tools{display:flex;flex-direction:column;gap:10px;margin:16px 0}.note-priority-tools label{display:flex;flex-direction:column;align-items:stretch;gap:6px;color:#c2d4e0;font-size:13px}.note-priority-tools select,.note-priority-select{background:#001c31;color:#fff;border:1px solid #7a9aaf;border-radius:8px;min-height:40px;padding:6px;font:inherit}#stages .card .number[data-priority="alta"],#stages .card .number[data-priority="media"]{display:inline-flex;align-items:center;width:max-content;padding:5px 10px;border-radius:8px;font-weight:600}#stages .card .number[data-priority="alta"]{background:#c73b3b;color:#fff}#stages .card .number[data-priority="media"]{background:#f0cb43;color:#222}#capturePriorityToggle{position:absolute;right:3px;bottom:46px;width:44px;height:44px;min-height:44px;padding:0;border:0;background:transparent;color:#89a8bb;font-size:23px}#capturePriorityToggle[data-level="alta"]{color:#ff8585}#capturePriorityToggle[data-level="media"]{color:#f0cb43}#capturePriorityMenu{position:absolute;z-index:6;right:50px;bottom:68px;transform:translateY(50%);width:112px;padding:6px;background:#123b58;border:1px solid #7a9aaf;border-radius:10px;box-shadow:0 5px 18px #0007}#capturePriorityMenu strong{display:block;padding:3px 8px 6px;color:#fff}#capturePriorityMenu button{display:block;width:100%;min-height:38px;margin:0;padding:9px 8px;font-size:13px;text-align:left;background:transparent;border:0;color:#fff;border-radius:6px}#capturePriorityMenu button:hover,#capturePriorityMenu button:focus-visible{background:#315b76}#capturePriorityMenu button[aria-pressed="true"]::after{content:' ✓';float:right}.priority-heading{color:#c2d4e0;font-size:13px}.priority-row{display:flex;align-items:stretch;gap:4px}.priority-filter{display:flex;gap:0;flex:3;min-width:0}.priority-filter button{flex:1;min-width:0;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 2px;background:transparent;border:1px solid transparent;color:#c2d4e0;font-size:12px}.priority-filter button:hover,.priority-filter button:focus-visible,.priority-filter button[aria-pressed="true"]{background:#1c405a;border-color:#7a9aaf;color:#fff}.sidebar-flag{font:28px/1 system-ui,sans-serif}.flag-high{color:#e24d4d}.flag-medium{color:#f1cf42}.flag-low{color:#1c4d70;-webkit-text-stroke:1px white;paint-order:stroke fill}#capturePriorityConflict{width:min(92vw,430px);max-width:92vw;padding:20px;background:#123b58;color:#fff;border:1px solid #51718a;border-radius:16px;box-shadow:none}#capturePriorityConflict::backdrop{background:rgba(0,0,0,.65);backdrop-filter:none}#capturePriorityConflict h2{margin:0 0 10px;font-size:18px}#capturePriorityConflict p{line-height:1.5;margin:0 0 16px}#capturePriorityConflict .conflict-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}#capturePriorityConflict button{min-height:44px;margin:0;background:#1c405a;border:1px solid #7a9aaf;color:#fff}#capturePriorityConflict #confirmWrittenPriority{background:#feff9d;border-color:#feff9d;color:#004980}#captureInputWrap #ideaHighlightViewport{display:none;position:absolute;z-index:0;overflow:hidden;pointer-events:none;background:#001c31;color:#fff;white-space:pre-wrap;overflow-wrap:break-word}#captureInputWrap.has-written-priority #ideaHighlightViewport{display:block}#captureInputWrap.has-written-priority #idea{position:relative;z-index:1;background:transparent!important;color:transparent!important;caret-color:#fff}#captureInputWrap.has-written-priority #idea::selection{background:#617f9b;color:transparent}#captureInputWrap #ideaHighlightText{box-sizing:border-box;min-height:100%;white-space:pre-wrap;overflow-wrap:break-word}#captureInputWrap #ideaHighlightText mark{padding:0;background:transparent;font:inherit;font-style:italic;text-decoration:underline;text-underline-offset:2px}#captureInputWrap #ideaHighlightText mark.high{color:#ff8585}#captureInputWrap #ideaHighlightText mark.medium{color:#f4d650}#captureInputWrap #capturePriorityToggle,#captureInputWrap #captureAddImages{z-index:2}@media(forced-colors:active){#captureInputWrap.has-written-priority #ideaHighlightViewport{display:none}#captureInputWrap.has-written-priority #idea{color:CanvasText!important;caret-color:auto}}#detailEditorWrap #detailPriorityToggle{position:absolute;right:3px;bottom:46px;width:44px;height:44px;min-height:44px;padding:0;margin:0;border:0;background:transparent;color:#89a8bb;font-size:23px;z-index:2}#detailEditorWrap #detailPriorityToggle[data-level="alta"]{color:#ff8585}#detailEditorWrap #detailPriorityToggle[data-level="media"]{color:#f0cb43}#detailPriorityMenu{position:absolute;z-index:6;right:50px;bottom:68px;transform:translateY(50%);width:112px;padding:6px;background:#123b58;border:1px solid #7a9aaf;border-radius:10px;box-shadow:0 5px 18px #0007}#detailPriorityMenu strong{display:block;padding:3px 8px 6px;color:#fff}#detailPriorityMenu button{display:block;width:100%;min-height:38px;margin:0;padding:9px 8px;font-size:13px;text-align:left;background:transparent;border:0;color:#fff;border-radius:6px}#detailPriorityMenu button:hover,#detailPriorityMenu button:focus-visible{background:#315b76}#detailPriorityMenu button[aria-pressed="true"]::after{content:' ✓';float:right}</style><link rel="stylesheet" href="attachments.css?v=14"><style>
+.taskList{white-space:pre-wrap;overflow-wrap:anywhere}
+.taskRow input[type=checkbox]{appearance:auto;width:18px;height:18px;min-height:0;margin:0 8px 0 0;vertical-align:middle;accent-color:#15935d;cursor:pointer}
+.taskRow input:checked+span{text-decoration:line-through;opacity:.72}
+.taskMeter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:600;margin:10px 0;white-space:normal}
+.taskMeter progress{flex:1;min-width:50px;width:80px;height:10px;accent-color:#16a56d}
+.taskMeter strong{background:#d1fae5;color:#075839;padding:4px 9px;border-radius:14px}
+.taskPreview:not(:empty){padding:10px 0}
+button.taskTool{min-height:34px;padding:5px 10px;margin:6px 0;font-size:14px}
+#stages .card .text:has(.taskList){display:block;max-height:none;overflow:visible;white-space:normal}
+</style></head><body><main class="shell"><aside class="project-sidebar" id="projectSidebar" aria-label="Projetos"><div class="sidebar-title">Quadro Dev</div><div class="note-priority-tools" id="notePriorityTools"><span class="priority-heading">Prioridade</span><div class="priority-row"><div class="priority-filter" role="group" aria-label="Filtrar por prioridade"><button type="button" data-filter-priority="alta" aria-pressed="false" title="Filtrar alta; clique novamente para mostrar todas"><span class="sidebar-flag flag-high" aria-hidden="true">⚑</span><span>Alta</span></button><button type="button" data-filter-priority="media" aria-pressed="false" title="Filtrar média; clique novamente para mostrar todas"><span class="sidebar-flag flag-medium" aria-hidden="true">⚑</span><span>Média</span></button><button type="button" data-filter-priority="baixa" aria-pressed="false" title="Filtrar baixa; clique novamente para mostrar todas"><span class="sidebar-flag flag-low" aria-hidden="true">⚑</span><span>Baixa</span></button></div></div></div></aside><section class="board"><header><div><h1>Quadro Dev <span class="version-label">v3</span></h1></div></header>
 <section class="capture"><div class="capture-heading"><label for="idea">Qual é a ideia?</label><button id="captureToggle" class="desktop-only" aria-expanded="false" aria-controls="captureBody" title="Abrir captura de ideia">Qual é a ideia?</button></div><div id="captureBody" hidden><script>if(matchMedia("(max-width:849px)").matches)document.getElementById("captureBody").hidden=false;</script><div class="capture-input-wrap" id="captureInputWrap"><div id="ideaHighlightViewport" aria-hidden="true"><div id="ideaHighlightText"></div></div><textarea id="idea" placeholder="Digite a ideia completa e toque no projeto abaixo…" rows="3"></textarea><button type="button" id="capturePriorityToggle" aria-label="Prioridade: baixa, sem marcação" title="Definir prioridade" aria-expanded="false" aria-controls="capturePriorityMenu" data-level="baixa">⚑</button><div id="capturePriorityMenu" role="group" aria-label="Prioridade da ideia" hidden><strong>Prioridade</strong><button type="button" data-capture-priority="alta" aria-pressed="false">🔴 Alta</button><button type="button" data-capture-priority="media" aria-pressed="false">🟡 Média</button></div><button type="button" id="captureAddImages" aria-label="Anexos" title="Anexos" aria-expanded="false" aria-controls="captureAttachmentPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5 12.3 20.2a5.5 5.5 0 0 1-7.8-7.8l9.2-9.2a3.7 3.7 0 0 1 5.2 5.2l-9.2 9.2a1.9 1.9 0 0 1-2.7-2.7l8.5-8.5"/></svg><span id="captureAttachmentCount" class="attachment-badge" hidden></span></button><div id="captureAttachmentPanel" class="attachment-panel" hidden><strong>Anexos</strong><ul id="captureImageList" class="attachment-preview-list" hidden></ul><div class="image-actions"><button type="button" id="captureChooseImage" aria-label="Adicionar imagem"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V10M3 18l5-5 3 3 5-6 5 6M20 1v6m-3-3h6"/><circle cx="8" cy="9" r="1.6"/></svg><span>Adicionar<span class="image-word"> imagem</span></span></button><button type="button" class="paste-image" id="capturePasteImage" aria-label="Colar imagem"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="5" rx="2"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2M8 12h8M8 16h6"/></svg><span>Colar</span></button></div></div></div><div class="attachment-controls">
 <input type="file" id="captureImages" accept="image/png,image/jpeg,image/webp" multiple hidden>
 <p id="captureImageStatus" role="status" hidden></p>
@@ -1060,7 +1070,7 @@ function noteCard(c,actions,opening){
   </div>
   <div class="card-description" data-description="${c.id}" role="button" tabindex="0" aria-label="Ler cartão ${num(c.id)}${c.ideaTitle?': '+esc(c.ideaTitle):''}" ${opening==='inline'?'aria-expanded="false" aria-controls="cardDetail"':'aria-haspopup="dialog"'}>
    ${c.ideaTitle?`<span class="card-title">${esc(c.ideaTitle)}</span>`:''}
-   <p class="text">${esc(splitAiText(c.text).original)}</p>
+   <p class="text">${taskView(splitAiText(c.text).original,'card',c.id)}</p>
    ${c.attachments?.length?`<div class="card-attachment-count" aria-label="${c.attachments.length} anexo(s)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5 12.3 20.2a5.5 5.5 0 0 1-7.8-7.8l9.2-9.2a3.7 3.7 0 0 1 5.2 5.2l-9.2 9.2a1.9 1.9 0 0 1-2.7-2.7l8.5-8.5"/></svg><span>${c.attachments.length}</span></div>`:''}
   </div>
   ${actions}
@@ -1602,7 +1612,7 @@ function renderResponseList(root,blocks){
  }
  carousel.append(stage);if(counter)carousel.append(counter);root.append(carousel);update();
 }
-function renderDetailText(value){const root=$('cardDescription'),parts=splitAiText(value);root.replaceChildren(document.createTextNode(parts.original));renderResponseList(root,parts.blocks)}
+function renderDetailText(value){const root=$('cardDescription'),parts=splitAiText(value);root.innerHTML=taskView(parts.original,'detail','');renderResponseList(root,parts.blocks)}
 function askDeleteAiResponse(index,box){if(detailComposing||!saveDetail()||!detailWritable()){$('detailStatus').textContent='Não foi possível excluir. Confira a nota e tente novamente.';return}const parts=splitAiText(detailCard().text);if(index<0||index>=parts.blocks.length)return;const expected=parts.blocks[index];box.querySelector('.ai-delete-confirm')?.remove();const prompt=document.createElement('div');prompt.className='ai-delete-confirm';prompt.setAttribute('role','group');prompt.setAttribute('aria-label','Confirmar exclusão de resposta');const text=document.createElement('p');text.textContent='Excluir esta resposta da IA?';const actions=document.createElement('div');actions.className='ai-delete-actions';const cancel=document.createElement('button');cancel.type='button';cancel.textContent='Não';const confirmButton=document.createElement('button');confirmButton.type='button';confirmButton.textContent='Sim';cancel.onclick=event=>{event.stopPropagation();prompt.remove();box.querySelector('.ai-response-delete')?.focus()};confirmButton.onclick=event=>{event.stopPropagation();if(!detailWritable()){$('detailStatus').textContent='A nota mudou. Feche e abra novamente.';return}const card=detailCard(),current=splitAiText(card.text);if(current.blocks[index]!==expected){$('detailStatus').textContent='A resposta mudou. Tente novamente.';return}const before=card.text;current.blocks.splice(index,1);card.text=joinAiText(current.original,current.blocks);if(!save()){card.text=before;$('detailStatus').textContent='Não foi possível excluir a resposta.';return}detail.original=JSON.stringify(card);renderDetailText(card.text);if(!$('cardTitleEditor').hidden)renderAiRead();render();updateDetailSaveStatus()};prompt.addEventListener('click',event=>event.stopPropagation());prompt.addEventListener('keydown',event=>event.stopPropagation());actions.append(cancel,confirmButton);prompt.append(text,actions);box.append(prompt);cancel.focus()}
 function openAiResponseAt(index){if(!detailWritable()){$('detailStatus').textContent='A nota mudou ou está bloqueada.';return}if($('cardTitleEditor').hidden)beginDetailEdit();$('addAiResponse').click();if(!$('aiResponseDialog').open)return;$('aiResponseChoice').value=String(index);selectAiResponse();$('aiResponseInput').focus()}
 function responseContents(block){const inner=block.replace(/^RESPOSTA DA (?:IA|AI) \(INÍCIO\)[^\n]*\n/i,'').replace(/RESPOSTA DA (?:IA|AI) \(FIM\)(?:&#x20;)?$/i,'').trim();const match=inner.match(/^Data:[^\n]*\n*/i);return {date:match?match[0].trim():'',body:match?inner.slice(match[0].length):inner}}
@@ -1743,6 +1753,7 @@ function setTitlePickerOpen(open){
   $('titleWordPicker').hidden=!open;
   $('pickIdeaTitle').setAttribute('aria-expanded',String(open));
   $('cardEditor').hidden=open||$('cardTitleEditor').hidden;
+  $('cardEditorTaskTool').hidden=$('cardEditorTasks').hidden=$('cardEditor').hidden;taskDraft($('cardEditor'));
   if(!open){
     pickedTitleWords=[];
     $('titleWords').replaceChildren();
@@ -1940,6 +1951,7 @@ window.addEventListener('pagehide',()=>{if(detailDirty)saveDetail()});
 window.addEventListener('beforeunload',event=>{if(detailDirty&&!saveDetail()){event.preventDefault();event.returnValue=''}});
 window.addEventListener('quadro-session-change',updateDetailSaveStatus);
 document.addEventListener('click',e=>{
+  if(e.target.closest('[data-task-line]'))return;
   const cardSurface=e.target.closest('.card[data-note-opening]:not(.note-expanded)');
   const target=e.target.closest('[data-description]')
    ||(cardSurface&&!e.target.closest('button,.desktop-note-actions')?cardSurface.querySelector('[data-description]'):null);
@@ -2029,6 +2041,129 @@ $('tabs').addEventListener('click',e=>{
 document.addEventListener('click',e=>{const b=e.target.closest('button,[data-history]');if(!b)return;if(b.hasAttribute('data-history')){if(!mobileQuery.matches)return;historyMode=!historyMode;$('archive').hidden=true;render();document.querySelector('.stage [data-history]').focus({preventScroll:true});return}if(b.id==='newProject'){const form=$('newProjectForm'),dialog=$('newProjectDialog');if(!mobileQuery.matches){const marker=document.createElement('span');marker.id='new-project-desktop-home';marker.hidden=true;form.before(marker);const dialogMarker=document.createElement('span');dialogMarker.id='new-project-dialog-home';dialogMarker.hidden=true;dialog.before(dialogMarker);document.body.append(dialog)}dialog.append(form);form.hidden=false;highlightProjectOpener(dialog,b);dialog.showModal();positionProjectDialogs();$('projectName').focus({preventScroll:true});return}if(b.dataset.capture){void captureCard(b.dataset.capture);return}if(!b.dataset.action||b.closest('.desktop-note-actions'))return;if(!editingEnabled&&!['copy','read'].includes(b.dataset.action))return;const p=active();if(!p)return;const c=p.cards.find(c=>c.id===Number(b.dataset.id));if(c&&isNoteTrashed(c))return;switch(b.dataset.action){case 'read':if(c)openHistoryCard(c,b.closest('#mobileArchivedCards')?'Cartão arquivado':'Histórico de implementações');return;case 'copy':if(c)copy(payload(p,c));return;case 'ask':pending=pending===c.id?null:c.id;break;case 'cancel':pending=null;break;case 'archive':QuadroLifecycle.archive(c);pending=null;break;case 'restore':if(!confirm('Restaurar este cartão'+(c.implementationHistory||c.stage===3?' para Em análise com IA':'')+'?'))return;QuadroLifecycle.restore(c);break;case 'back':QuadroLifecycle.move(c,Math.max(0,c.stage-1));pending=null;break;case 'next':if(c.stage===2&&!confirm('A solução já foi publicada e validada? Confirme para mover para Implementadas.'))return;QuadroLifecycle.move(c,Math.min(3,c.stage+1));pending=null;break}save();render()});
 
 const ideaHighlightViewport=$('ideaHighlightViewport'),ideaHighlightText=$('ideaHighlightText'),ideaInput=$('idea');
+
+const taskPattern=/^([ \t]*(?:-[ \t]+)?\[)([ xX]*)\](?:[ \t]|$)/;
+function taskMatch(line){
+ const match=line.match(taskPattern);
+ return match && /^(?: *|[xX])$/.test(match[2]) ? match : null;
+}
+function taskView(value,mode,id){
+ const rows=value.split('\n');
+ if(!rows.some(taskMatch))return mode==='draft'?'':esc(value);
+ let total=0,done=0;
+ const html=rows.map((line,i)=>{
+  if(line===null)return null;
+  const m=taskMatch(line);
+  if(!m)return mode==='draft'?'':esc(line);
+  total++;
+  let label=esc(line.slice(m[0].length));
+  for(let j=i+1;j<rows.length&&rows[j].startsWith('  ')&&!taskMatch(rows[j]);j++){
+   label+='\n'+esc(rows[j].slice(2));rows[j]=null;
+  }
+  const checked=!!m[2].trim();
+  if(checked)done++;
+  return '<span class="taskRow"><input type="checkbox" data-task-line="'+i+'" aria-label="Tarefa '+total+'" '+(checked?'checked':'')+'><span>'+label+'</span></span>';
+ }).filter(s=>s!==null&&(mode!=='draft'||s)).join('\n');
+ const percent=done===total?100:Math.floor(done*100/total);
+ return '<span class="taskList" data-tasks="'+mode+'" data-owner="'+id+'">'+html+'</span>'+
+ '<span class="taskMeter" aria-live="polite">'+done+'/'+total+' · '+percent+'% <progress aria-label="Progresso das tarefas" value="'+done+'" max="'+total+'"></progress>'+
+ (done===total?'<strong>Pronta para finalizar</strong>':'')+'</span>';
+}
+function taskDraft(input){
+ $(input.id+'Tasks').innerHTML=taskView(input.value,'draft',input.id);
+}
+function taskReplace(input,start,end,text,select=false){
+ input.setRangeText(text,start,end,select?'select':'end');
+ input.dispatchEvent(new Event('input',{bubbles:true}));
+}
+function installTasks(input){
+ const wrap=input.parentElement;
+ const button=document.createElement('button');
+ button.type='button';button.className='taskTool';button.textContent='☑ Tarefa';
+ button.title='Transformar linhas em tarefas';
+ button.id=input.id+'TaskTool';
+ wrap.before(button);
+ const preview=document.createElement('div');
+ preview.id=input.id+'Tasks';preview.className='taskPreview';
+ wrap.after(preview);
+ button.hidden=preview.hidden=input.hidden;
+ button.onmousedown=e=>e.preventDefault();
+ button.onclick=()=>{
+  const a=input.selectionStart,b=input.selectionEnd,v=input.value;
+  const start=v.slice(0,a).lastIndexOf('\n')+1;
+  const stop=v.indexOf('\n',b>a?b-1:b),end=stop<0?v.length:stop;
+  const rows=v.slice(start,end).split('\n');
+  const out=rows.map(line=>taskMatch(line)?line:'- [ ] '+line).join('\n');
+  input.focus();taskReplace(input,start,end,out,a!==b);
+ };
+ input.addEventListener('input',e=>{
+  const pos=input.selectionStart,v=input.value,start=v.slice(0,pos).lastIndexOf('\n')+1;
+  const prefix=v.slice(start,pos);
+  if(!e.isComposing&&e.data===' '&&/^(?:- )?\[(?: |x)?\] $/i.test(prefix)){
+   const marker=/x/i.test(prefix)?'- [x] ':'- [ ] ';
+   if(prefix!==marker){taskReplace(input,start,pos,marker);return}
+  }
+  taskDraft(input);
+ });
+ function edit(e,key){
+  if(e.isComposing||e.defaultPrevented||input.selectionStart!==input.selectionEnd)return;
+  const p=input.selectionStart,v=input.value,start=v.slice(0,p).lastIndexOf('\n')+1;
+  const line=v.slice(start).split('\n',1)[0],m=taskMatch(line);
+  if(!m){
+   if(key==='Enter'&&line.startsWith('  ')&&p>=start+2){
+    const previous=v.slice(0,start-1).split('\n');
+    while(previous.length&&previous.at(-1).startsWith('  ')&&!taskMatch(previous.at(-1)))previous.pop();
+    if(taskMatch(previous.at(-1)||'')){
+     e.preventDefault();taskReplace(input,p,p,e.shiftKey?'\n  ':'\n- [ ] ');
+    }
+   }
+   return;
+  }
+  const body=start+m[0].length;
+  if(key==='Backspace'&&(p===body||p===start)){
+   e.preventDefault();taskReplace(input,start,body,'');
+  }else if(key==='Enter'&&p>=body){
+   e.preventDefault();
+   if(!line.slice(m[0].length).trim())taskReplace(input,start,start+line.length,'');
+   else taskReplace(input,p,p,e.shiftKey?'\n  ':'\n- [ ] ');
+  }
+ }
+ input.addEventListener('keydown',e=>edit(e,e.key));
+ input.addEventListener('beforeinput',e=>{
+  if(e.inputType==='insertLineBreak'||e.inputType==='insertParagraph')edit(e,'Enter');
+ });
+}
+document.addEventListener('click',e=>{
+ const box=e.target.closest('[data-task-line]');
+ if(!box)return;
+ e.stopPropagation();
+ const {tasks,owner}=box.closest('[data-tasks]').dataset;
+ const card=tasks==='card'?active()?.cards.find(c=>c.id===Number(owner)):null;
+ const input=tasks==='draft'?$(owner):$('cardEditor');
+ if(tasks==='card'&&(!card||detailDialog.open||!editingEnabled||blocked)||tasks==='detail'&&!detailWritable()){
+  e.preventDefault();return;
+ }
+ const parts=card?splitAiText(card.text):null;
+ const rows=(parts?parts.original:input.value).split('\n'),i=Number(box.dataset.taskLine);
+ const m=taskMatch(rows[i]||'');
+ if(!m){e.preventDefault();return}
+ rows[i]=m[1]+(box.checked?'x':' ')+rows[i].slice(m[1].length+m[2].length);
+ const next=rows.join('\n');
+ if(card){card.text=joinAiText(next,parts.blocks);save();render();return}
+ const a=input.selectionStart,b=input.selectionEnd,old=input.value;
+ input.value=next;input.setSelectionRange(a,b);
+ if(tasks==='draft')input.dispatchEvent(new Event('input',{bubbles:true}));
+ else{
+  detailDirty=true;
+  if(!saveDetail()){input.value=old;detailDirty=false;e.preventDefault();$('detailStatus').textContent=$('detailSaveStatus').textContent}
+ }
+},true);
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('[data-task-line]')&&e.key===' ')e.stopPropagation();
+},true);
+installTasks($('idea'));
+installTasks($('cardEditor'));
+
 function refreshIdeaHighlight(){
  const value=ideaInput.value,pattern=/(^|[^\p{L}\p{N}_])(prioridade[ \t]+(alta|m[eé]dia))(?=$|[^\p{L}\p{N}_])/giu,matches=[...value.matchAll(pattern)],fragment=document.createDocumentFragment();
  let start=0;for(const match of matches){const begin=match.index+match[1].length;fragment.append(document.createTextNode(value.slice(start,begin)));const mark=document.createElement('mark');mark.className=match[3].toLocaleLowerCase('pt-BR')==='alta'?'high':'medium';const end=begin+match[2].length+(value[begin+match[2].length]===','?1:0);mark.textContent=value.slice(begin,end);fragment.append(mark);start=end}fragment.append(document.createTextNode(value.slice(start)+(value.endsWith('\n')?'\n':'')));ideaHighlightText.replaceChildren(fragment);
@@ -2100,7 +2235,7 @@ async function captureCard(projectId){
  }
  window.QuadroAttachments?.clearDraft();
  render();
- $('idea').value='';refreshIdeaHighlight();setCapturePriority('baixa');closeCapturePriority();
+ $('idea').value='';taskDraft($('idea'));refreshIdeaHighlight();setCapturePriority('baixa');closeCapturePriority();
  $('idea').focus({preventScroll:true});
  if(attachments?.length){window.QuadroAttachments.setFeedback('capture','success');window.QuadroAttachments.captureStatus('')}
  else window.QuadroAttachments.captureStatus(`Ideia Nº ${num(id)} salva em ${project.name}.`);
@@ -2111,7 +2246,7 @@ $('exportBackup').onclick=()=>download(db,'Quadro_Dev_Backup_'+new Date().toISOS
 $('importBackup').onclick=()=>$('importFile').click();
 $('importFile').onchange=async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;try{if(file.size>64*1024*1024)throw Error('Arquivo muito grande');const key=window.QuadroPersistence.key,original=JSON.stringify(db);const input=JSON.parse(await file.text());if(input?.format==='quadro-dev-anexos')throw Error('Use Restaurar backup no painel Google Drive para backups com imagens');const value=validate(input);if(blocked||!editingEnabled||window.QuadroPersistence.key!==key||JSON.stringify(db)!==original)throw Error('O quadro mudou ou está bloqueado');if(!confirm('Substituir os projetos e notas deste quadro pelo backup? A alteração poderá ser sincronizada com a conta conectada. Uma cópia de recuperação será preservada neste navegador.'))return;localStorage.setItem(key+':recovery:'+Date.now(),original);db=value;pending=null;if(!save())return;render();notify('Backup importado.')}catch(error){notify(error.message==='Use Restaurar backup no painel Google Drive para backups com imagens'?error.message:'Backup inválido ou armazenamento indisponível. Nada foi importado.')}};
 window.quadro={setEditing:value=>{editingEnabled=!!value;document.querySelectorAll('#captureButtons button,#desktopCaptureButtons button,#newProject,#manageProjects,#manageProjectsFromIdeas,#createProject,#importBackup,button[data-project-archive],button[data-project-restore],button[data-project-reopen],button[data-action]:not([data-action="copy"]):not([data-action="read"])').forEach(button=>button.disabled=!editingEnabled||button.dataset.action==='back'&&Number(button.closest('.stage')?.dataset.stageIndex)===0||button.dataset.action==='next'&&Number(button.closest('.stage')?.dataset.stageIndex)===3);$('tabs').querySelectorAll('button').forEach(button=>button.disabled=!editingEnabled&&!mobileQuery.matches);
-},refresh:()=>{try{const nextKey=window.QuadroPersistence.key;if(displayedKey!==nextKey){projectEpoch++;$('projectRead').close();$('projectConfirm').close();drafts.set(displayedKey,$('idea').value);priorityDrafts.set(displayedKey,capturePriority);$('idea').value=drafts.get(nextKey)||'';refreshIdeaHighlight();setCapturePriority(priorityDrafts.get(nextKey)||'baixa');closeCapturePriority();closeNewProject();resetMobileIdeas();displayedKey=nextKey}db=validate(window.QuadroPersistence.read());committed=JSON.stringify(db);lastStored=localStorage.getItem(nextKey);blocked=false;pending=null;render()}catch{blocked=true}},read:()=>JSON.parse(JSON.stringify(db)),replace:value=>{db=validate(JSON.parse(JSON.stringify(value)));if(!save())throw Error('Falha ao salvar');pending=null;render()}};
+},refresh:()=>{try{const nextKey=window.QuadroPersistence.key;if(displayedKey!==nextKey){projectEpoch++;$('projectRead').close();$('projectConfirm').close();drafts.set(displayedKey,$('idea').value);priorityDrafts.set(displayedKey,capturePriority);$('idea').value=drafts.get(nextKey)||'';taskDraft($('idea'));refreshIdeaHighlight();setCapturePriority(priorityDrafts.get(nextKey)||'baixa');closeCapturePriority();closeNewProject();resetMobileIdeas();displayedKey=nextKey}db=validate(window.QuadroPersistence.read());committed=JSON.stringify(db);lastStored=localStorage.getItem(nextKey);blocked=false;pending=null;render()}catch{blocked=true}},read:()=>JSON.parse(JSON.stringify(db)),replace:value=>{db=validate(JSON.parse(JSON.stringify(value)));if(!save())throw Error('Falha ao salvar');pending=null;render()}};
 window.QuadroAttachmentBoard={
  read:()=>window.quadro.read(),
  validate,
