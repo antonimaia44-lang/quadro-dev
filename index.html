@@ -719,8 +719,10 @@ body{background:#fff;color:#111827}.board{background:#fff;border-radius:8px;padd
  }
 }
 :is(#captureInputWrap,#detailEditorWrap)>:is(.taskTool,#capturePriorityToggle,#detailPriorityToggle,#captureAddImages,#detailAddImages){translate:-5px 0}
-.noteProgress{margin:0 14px;flex:none}
-.noteProgress .taskMeter{margin:10px 0 0}
+.noteVisual .withTask:has(>.noteProgress){margin-top:34px}
+.noteProgress{position:absolute;left:0;right:0;top:-31px;user-select:none;cursor:default}
+.noteProgress .taskMeter{margin:0}
+.noteProgress [data-value]::before{content:attr(data-value)}
 .capture-input-wrap button.taskTool,#cardDetail button.taskTool{position:absolute;bottom:88px;right:3px;display:grid;place-items:center;margin:0;padding:0;width:44px;height:44px;min-height:44px;background:none;border:none;box-shadow:none;color:#89a8bb;z-index:2}
 .capture-input-wrap button.taskTool:hover{color:#feff9d}
 #captureInputWrap #captureImageList,#detailEditorWrap #detailEditList{position:static;margin:0 50px 6px 12px;max-height:64px;overflow:auto}
@@ -1812,7 +1814,7 @@ function setTitlePickerOpen(open){
   $('titleWordPicker').hidden=!open;
   $('pickIdeaTitle').setAttribute('aria-expanded',String(open));
   $('cardEditor').hidden=open||$('cardTitleEditor').hidden;
-  $('cardEditorTaskTool').hidden=$('cardEditorTasks').hidden=$('cardEditor').hidden;taskDraft($('cardEditor'));
+  $('cardEditorTaskTool').hidden=$('cardEditor').hidden;taskDraft($('cardEditor'));
   if(!open){
     pickedTitleWords=[];
     $('titleWords').replaceChildren();
@@ -2145,7 +2147,8 @@ function installTasks(input){
  tool.type='button';tool.id=input.id+'TaskTool';tool.className='taskTool';
  tool.title='Criar tarefa';tool.setAttribute('aria-label',tool.title);
  tool.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg>';
- input.after(progressPanel,editor,tool);
+ progressPanel.contentEditable='false';
+ input.after(editor,tool);
  input.tabIndex=-1;input.setAttribute('aria-hidden','true');
  input.focus=options=>editor.focus(options);
  const history=[],future=[];
@@ -2183,7 +2186,15 @@ function installTasks(input){
  }
  function meter(){
   const boxes=editor.querySelectorAll('input'),total=boxes.length,done=editor.querySelectorAll(':checked').length;
-  progressPanel.innerHTML=total?taskMeter(done,total):'';
+  if(total){
+   progressPanel.innerHTML=taskMeter(done,total);
+   // Os rótulos visuais não podem entrar no texto salvo nem nos offsets do cursor.
+   for(const label of progressPanel.querySelectorAll('.taskMeter > span')){
+    label.dataset.value=label.textContent;
+    label.textContent='';
+   }
+   boxes[0].after(progressPanel);
+  }
   editor.classList.toggle('blank',!last);
  }
  function draw(){
