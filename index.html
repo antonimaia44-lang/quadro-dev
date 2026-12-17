@@ -685,8 +685,14 @@ body{background:#fff;color:#111827}.board{background:#fff;border-radius:8px;padd
 .taskList{white-space:pre-wrap;overflow-wrap:anywhere}
 .taskRow input[type=checkbox]{appearance:auto;width:18px;height:18px;min-height:0;margin:0 8px 0 0;vertical-align:middle;accent-color:#15935d;cursor:pointer}
 .taskRow input:checked+span{text-decoration:line-through;opacity:.72}
-.taskMeter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:600;margin:10px 0;white-space:normal}
-.taskMeter progress{flex:1;min-width:50px;width:80px;height:10px;accent-color:#16a56d}
+.taskRow{display:inline-grid;width:100%;grid-template-columns:26px minmax(0,1fr) 50px;vertical-align:top;align-items:start;line-height:1.65}
+.taskRow input[type=checkbox]{align-self:start;margin-top:calc(.825em - 7px)}
+.taskRow::after,.noteVisual .withTask::after{content:"";width:5px;background:#8ca5b5;border-radius:4px;pointer-events:none}
+.taskRow::after{justify-self:center;align-self:stretch;margin:3px 0}
+.taskRow:has(input:checked)::after,.noteVisual .withTask.finished::after{background:#20d788}
+.noteVisual .withTask::after{position:absolute;right:22px;top:3px;bottom:3px}
+.noteVisual .withTask,.noteVisual .continued{padding-right:50px}
+.taskMeter{display:flex;justify-content:center;margin:2px 0 4px auto;width:50px;font-size:13px;font-weight:700;white-space:nowrap}
 .taskMeter .taskComplete{background:#d1fae5;color:#075839;padding:0 6px;border-radius:6px;font-weight:700}
 
 #captureInputWrap #idea,#detailEditorWrap #cardEditor,#captureInputWrap #ideaHighlightViewport{display:none!important}
@@ -699,9 +705,9 @@ body{background:#fff;color:#111827}.board{background:#fff;border-radius:8px;padd
 .noteVisual .withTask{position:relative;padding-left:26px}
 .noteVisual .finished{text-decoration:line-through;color:#aac7d9}
 .noteVisual .withTask input[type=checkbox]{position:absolute;left:0;top:4px;margin:0;width:17px;height:17px;min-height:0;cursor:pointer;accent-color:#15935d}
-.noteProgress{margin:0 52px 0 14px}
+.noteProgress{margin:0 50px 0 14px}
 .noteProgress:not(:empty){border-top:1px solid #29516a}
-.noteProgress .taskMeter{margin:8px 0;gap:6px}
+.noteProgress .taskMeter{margin:6px 0 6px auto}
 .capture-input-wrap button.taskTool,#cardDetail button.taskTool{position:absolute;bottom:88px;right:3px;display:grid;place-items:center;margin:0;padding:0;width:44px;height:44px;min-height:44px;background:none;border:none;box-shadow:none;color:#89a8bb;z-index:2}
 .capture-input-wrap button.taskTool:hover{color:#feff9d}
 #captureInputWrap #captureImageList,#detailEditorWrap #detailEditList{position:static;margin:0 50px 6px 12px;max-height:64px;overflow:auto}
@@ -2082,12 +2088,12 @@ function taskMatch(line){
 function taskView(value,mode,id){
  const rows=value.split('\n');
  if(!rows.some(taskMatch))return esc(value);
- let total=0,done=0;
+ let total=0,done=0,lastTask=0;
  const html=rows.map((line,i)=>{
   if(line===null)return null;
   const m=taskMatch(line);
   if(!m)return esc(line);
-  total++;
+  total++;lastTask=i;
   let label=esc(line.slice(m[0].length));
   for(let j=i+1;j<rows.length&&rows[j].startsWith('  ')&&!taskMatch(rows[j]);j++){
    label+='\n'+esc(rows[j].slice(2));rows[j]=null;
@@ -2095,12 +2101,13 @@ function taskView(value,mode,id){
   const checked=!!m[2].trim();
   if(checked)done++;
   return '<span class="taskRow"><input type="checkbox" data-task-line="'+i+'" aria-label="Tarefa '+total+'" '+(checked?'checked':'')+'><span>'+label+'</span></span>';
- }).filter(s=>s!==null).join('\n');
- return '<span class="taskList" data-tasks="'+mode+'" data-owner="'+id+'">'+html+'</span>'+taskMeter(done,total);
+ });
+ html[lastTask]+=taskMeter(done,total);
+ return '<span class="taskList" data-tasks="'+mode+'" data-owner="'+id+'">'+html.filter(s=>s!==null).join('\n')+'</span>';
 }
 function taskMeter(done,total){
  const percent=done===total?100:Math.floor(done*100/total);
- return '<span class="taskMeter" aria-live="polite">'+done+'/'+total+' · <span'+(done===total?' class="taskComplete"':'')+'>'+percent+'%</span><progress aria-label="Progresso das tarefas" value="'+done+'" max="'+total+'"></progress></span>';
+ return '<span class="taskMeter" aria-live="polite"><span'+(done===total?' class="taskComplete"':'')+'>'+percent+'%</span></span>';
 }
 function taskDraft(input){input.refreshTasks()}
 function installTasks(input){
