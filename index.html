@@ -464,21 +464,27 @@ body{background:#fff;color:#111827}.board{background:#fff;border-radius:8px;padd
   #desktopCaptureButtons .capture-project-list{display:flex;flex-wrap:wrap;gap:8px}
   #desktopCaptureButtons button{min-width:140px;max-width:100%;background:#e5e5e5;border-color:#9a9a9a;color:#004980;font-weight:500}
   #desktopCaptureButtons button:hover{background:#d6d6d6}
-  #captureDialog{width:min(96vw,1100px);max-width:96vw;max-height:85dvh;overflow:auto;background:#123b58;color:#fff;border:1px solid #51718a;border-radius:16px;padding:22px;box-shadow:0 18px 60px #0008}
+  #captureDialog{
+    --available:min(96vw,1100px,100vw - var(--capture-left,250px) - 8px);
+    /* Mantém a largura anterior do editor, mesmo quando o painel encolhe. */
+    --editor-width:max(260px,min((var(--available) - 46px)*.56 - 22px,var(--available) - 368px));
+    --projects-width:164px;
+    width:calc(var(--editor-width) + var(--projects-width) + 68px);max-width:96vw;max-height:85dvh;overflow:auto;background:#123b58;color:#fff;border:1px solid #51718a;border-radius:16px;padding:22px;box-shadow:0 18px 60px #0008}
   #captureDialog::backdrop{background:rgba(0,0,0,.65)}
+  #captureDialog:has(.capture-project-list > button:nth-child(2)){--projects-width:320px}
+  #captureDialog:has(.capture-project-list > button:nth-child(5)){--projects-width:476px}
   #captureDialog .capture-dialog-header{position:absolute;top:22px;right:22px;z-index:2}
   #captureDialog #desktopCaptureProjects .project-list-label{display:flex;align-items:center;min-height:44px;padding-right:52px}
   #captureDialog #closeCaptureDialog{width:44px;min-width:44px;height:44px;margin:0;padding:0;background:#1c405a;color:#fff;border:1px solid #7a9aaf;font-size:24px;line-height:1}
-  #captureDialog #captureBody:not([hidden]){display:grid;grid-template-columns:minmax(260px,1fr) minmax(300px,44%);grid-template-rows:auto 1fr;gap:12px 22px;align-items:start}
+  #captureDialog #captureBody:not([hidden]){display:grid;grid-template-columns:var(--editor-width) minmax(0,1fr);grid-template-rows:auto 1fr;gap:12px 22px;align-items:start}
   #captureDialog #captureInputWrap{grid-column:1;grid-row:1;align-self:stretch;min-height:284px}
   #captureDialog #captureInputWrap #idea{height:100%;min-height:240px;resize:none;color:#fff}
   #captureDialog #captureBody>.attachment-controls{grid-column:1;grid-row:2}
   #captureDialog #desktopCaptureProjects{grid-column:2;grid-row:1;margin:0;min-width:0}
-  #captureDialog #desktopCaptureButtons{display:flex;flex-direction:column;flex-wrap:nowrap;gap:16px;max-height:none;overflow:visible;padding:4px}
+  #captureDialog #desktopCaptureButtons{display:flex;flex-direction:column;flex-wrap:nowrap;gap:16px;max-height:calc(clamp(284px,38dvh,420px) - 52px);overflow:auto;scrollbar-width:thin;scrollbar-color:#89a8bb transparent;padding:4px}
   #captureDialog #desktopCaptureButtons .capture-project-group{flex-shrink:0;width:100%}
-  #captureDialog #desktopCaptureButtons .capture-project-list{display:flex;flex-wrap:wrap;gap:8px}
-  #captureDialog #desktopCaptureButtons .capture-project-group[data-group="Atual"] .capture-project-list,#captureDialog #desktopCaptureButtons .capture-project-group[data-group="Próximo"] .capture-project-list{grid-template-columns:minmax(0,1fr);max-width:145px}
-  #captureDialog #desktopCaptureButtons button{width:auto;min-width:140px;max-width:100%;margin:0;overflow-wrap:anywhere}
+  #captureDialog #desktopCaptureButtons .capture-project-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:8px}
+  #captureDialog #desktopCaptureButtons button{width:100%;min-width:0;max-width:100%;margin:0;overflow-wrap:anywhere}
   @media(prefers-reduced-motion:reduce){#captureDialog{animation:none!important}}
   .notes-project-label{display:none}
   #notesProjectTitle{position:relative;display:table;align-self:flex-start;max-width:100%;margin:0 0 12px;padding:7px 12px;border:1px solid #9a9a9a;border-radius:8px;background:#e5e5e5;color:#111827;font-size:20px;font-weight:600;overflow-wrap:anywhere}
