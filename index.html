@@ -716,7 +716,7 @@ body{background:#fff;color:#111827}.board{background:#fff;border-radius:8px;padd
 @media(min-width:850px){#captureDialog #captureInputWrap{height:clamp(284px,38dvh,420px)}}
 ::highlight(priority-high){color:#ff8585;text-decoration:underline}
 ::highlight(priority-medium){color:#f4d650;text-decoration:underline}
-.taskHeading{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px;line-height:24px}
+#stages .card-description:has(.cardCounts) .text{height:3lh;flex:none;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
 .cardCounts,.taskCount{display:flex;align-items:center;gap:6px;font-size:14px;line-height:21px}
 .cardCounts{gap:14px;margin-top:6px}
 #stages .card .cardCounts .card-attachment-count{margin:0;padding:0}
@@ -1094,8 +1094,8 @@ function noteCard(c,actions,opening){
  const original=splitAiText(c.text).original;
  const lines=original.split('\n'),tasks=lines.map(taskMatch).filter(Boolean);
  const done=tasks.filter(m=>m[2].trim()).length;
- const heading=c.ideaTitle||lines.map(line=>line.slice(taskMatch(line)?.[0].length||0).trim()).find(Boolean)||'Tarefas';
- const compact='<span class="taskHeading">'+esc(heading)+'</span><div class="cardCounts">'+
+ const preview=tasks.length?lines.map(line=>line.slice(taskMatch(line)?.[0].length||0)).join('\n'):original;
+ const counts='<div class="cardCounts">'+
   '<span class="taskCount'+(done===tasks.length?' taskComplete':'')+'" aria-label="'+done+' de '+tasks.length+' tarefas concluídas">'+
   '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="m5 8 2 2 4-5"/></svg>'+done+'/'+tasks.length+'</span>';
  return `<article class="card"${opening?' data-note-opening="'+opening+'"':''}>
@@ -1107,7 +1107,9 @@ function noteCard(c,actions,opening){
    </div>
   </div>
   <div class="card-description" data-description="${c.id}" role="button" tabindex="0" aria-label="Ler cartão ${num(c.id)}${c.ideaTitle?': '+esc(c.ideaTitle):''}" ${opening==='inline'?'aria-expanded="false" aria-controls="cardDetail"':'aria-haspopup="dialog"'}>
-   ${tasks.length?compact:((c.ideaTitle?'<span class="card-title">'+esc(c.ideaTitle)+'</span>':'')+'<p class="text">'+esc(original)+'</p>')}
+   ${c.ideaTitle?'<span class="card-title">'+esc(c.ideaTitle)+'</span>':''}
+   <p class="text">${esc(preview)}</p>
+   ${tasks.length?counts:''}
    ${c.attachments?.length?`<div class="card-attachment-count" aria-label="${c.attachments.length} anexo(s)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5 12.3 20.2a5.5 5.5 0 0 1-7.8-7.8l9.2-9.2a3.7 3.7 0 0 1 5.2 5.2l-9.2 9.2a1.9 1.9 0 0 1-2.7-2.7l8.5-8.5"/></svg><span>${c.attachments.length}</span></div>`:''}
    ${tasks.length?'</div>':''}
   </div>
