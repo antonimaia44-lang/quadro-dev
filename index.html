@@ -706,6 +706,20 @@ body{background:#fff;color:#111827}.board{background:#fff;border-radius:8px;padd
 .noteVisual .withTask{position:relative;padding-left:26px}
 .noteVisual .finished{text-decoration:line-through;color:#aac7d9}
 .noteVisual .withTask input[type=checkbox]{position:absolute;left:0;top:4px;margin:0;width:17px;height:17px;min-height:0;cursor:pointer;accent-color:#15935d}
+
+/* Rolagem das notas */
+@media (forced-colors:none){
+ :is(.noteVisual,#cardDescription,#cardDetail,#captureDialog)::-webkit-scrollbar{width:5px;height:5px}
+ :is(.noteVisual,#cardDescription,#cardDetail,#captureDialog)::-webkit-scrollbar-track{background:transparent}
+ :is(.noteVisual,#cardDescription,#cardDetail,#captureDialog)::-webkit-scrollbar-thumb{background:#89a8bb;border-radius:8px}
+ :is(.noteVisual,#cardDescription,#cardDetail,#captureDialog)::-webkit-scrollbar-thumb:hover{background:#b9dced}
+ :is(.noteVisual,#cardDescription,#cardDetail,#captureDialog)::-webkit-scrollbar-button{display:none;width:0;height:0}
+ @supports not selector(::-webkit-scrollbar){
+  :is(.noteVisual,#cardDescription,#cardDetail,#captureDialog){scrollbar-width:thin;scrollbar-color:#89a8bb transparent}
+  :is(.noteVisual,#cardDescription,#cardDetail,#captureDialog):hover{scrollbar-color:#b9dced transparent}
+ }
+}
+:is(#captureInputWrap,#detailEditorWrap)>:is(.taskTool,#capturePriorityToggle,#detailPriorityToggle,#captureAddImages,#detailAddImages){translate:-5px 0}
 .noteProgress{margin:0 50px 0 14px}
 .noteProgress:not(:empty){border-top:1px solid #29516a}
 .noteProgress .taskMeter{margin:6px 0 6px auto}
