@@ -466,8 +466,7 @@ body{background:#fff;color:#111827}.board{background:#fff;border-radius:8px;padd
   #desktopCaptureButtons button:hover{background:#d6d6d6}
   #captureDialog{width:min(96vw,1100px);max-width:96vw;max-height:85dvh;overflow:auto;background:#123b58;color:#fff;border:1px solid #51718a;border-radius:16px;padding:22px;box-shadow:0 18px 60px #0008}
   #captureDialog::backdrop{background:rgba(0,0,0,.65)}
-  #captureDialog .capture-dialog-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
-  #captureDialog .capture-dialog-header h2{font-size:20px;margin:0;color:#fff}
+  #captureDialog .capture-dialog-header{display:flex;justify-content:flex-end;margin-bottom:12px}
   #captureDialog #closeCaptureDialog{width:44px;min-width:44px;height:44px;margin:0;padding:0;background:#1c405a;color:#fff;border:1px solid #7a9aaf;font-size:24px;line-height:1}
   #captureDialog #captureBody:not([hidden]){display:grid;grid-template-columns:minmax(260px,1fr) minmax(300px,44%);grid-template-rows:auto 1fr;gap:12px 22px;align-items:start}
   #captureDialog #captureInputWrap{grid-column:1;grid-row:1;align-self:stretch;min-height:284px}
@@ -2510,7 +2509,7 @@ $('cancelProject').onclick=()=>{closeNewProject();$('newProject').focus({prevent
 $('projectName').addEventListener('keydown',event=>{if(!mobileQuery.matches&&$('newProjectDialog').open&&event.key==='Enter'&&!event.isComposing){event.preventDefault();if(!$('createProject').disabled)$('createProject').click()}});
 window.matchMedia('(max-width: 849px)').addEventListener('change',()=>{if($('newProjectDialog').open)closeNewProject()});
 $('createProject').onclick=()=>{const name=$('projectName').value.trim();if(!name){$('projectName').focus();return}if(db.projects.some(p=>p.name.toLocaleLowerCase()===name.toLocaleLowerCase())){notify('Já existe um projeto com esse nome');return}const now=Date.now(),id='projeto-'+now+'-'+Math.random().toString(36).slice(2);db.projects.push({id,name,next:1,cards:[],projectCreatedAt:now,lastActivity:now});db.active=id;pending=null;if(!save()){render();return}render();closeNewProject();$('idea').focus();notify('Projeto criado')};
-const captureDialog=document.createElement('dialog');captureDialog.id='captureDialog';captureDialog.setAttribute('aria-labelledby','captureDialogTitle');captureDialog.innerHTML='<div class="capture-dialog-header"><h2 id="captureDialogTitle">Qual é a ideia?</h2><button id="closeCaptureDialog" type="button" aria-label="Fechar">×</button></div>';document.body.append(captureDialog);
+const captureDialog=document.createElement('dialog');captureDialog.id='captureDialog';captureDialog.setAttribute('aria-label','Criar nota');captureDialog.innerHTML='<div class="capture-dialog-header"><button id="closeCaptureDialog" type="button" aria-label="Fechar">×</button></div>';document.body.append(captureDialog);
 const bottomPanels=[$('desktopTools'),$('syncPanel'),$('drivePanel')];
 bottomPanels.forEach(panel=>panel.addEventListener('toggle',()=>{if(!mobileQuery.matches&&panel.open)bottomPanels.forEach(other=>{if(other!==panel)other.open=false})}));
 document.addEventListener('click',event=>{if(mobileQuery.matches||event.target.closest('.bottom-tools'))return;bottomPanels.forEach(panel=>{panel.open=false})});
