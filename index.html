@@ -2195,13 +2195,23 @@ document.addEventListener('click',e=>{
 },true);
 document.addEventListener('keydown',e=>{if(e.target.matches('[data-description]')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.click()}});
 
+const checklistInstructions=`
+
+INSTRUÇÕES PARA EXECUÇÃO DAS TAREFAS
+- Siga a ordem do checklist. [x] indica tarefa concluída e [ ] indica tarefa pendente. Ignore as concluídas.
+- Identifique a primeira tarefa pendente e discuta comigo como realizá-la. Se todas estiverem concluídas, informe isso e pare.
+- Peça minha autorização expressa para executar essa tarefa e aguarde minha resposta.
+- Execute somente a tarefa autorizada, mesmo que outras estejam relacionadas.
+- Apresente o resultado e aguarde minha conferência. Se eu pedir ajustes, permaneça nessa tarefa até minha aprovação.
+- Aprovar o resultado não autoriza avançar. Peça minha autorização expressa antes de passar à próxima tarefa.
+- Repita esse processo para cada tarefa. A autorização para avançar permite discutir a próxima tarefa. Para executá-la, peça uma nova autorização expressa.`;
 function payload(p,c){
  const parts=splitAiText(c.text);
  const context=mobileQuery.matches?'Etapa: '+steps[c.stage][0]:'Situação: '+noteStateLabel[noteState(c)];
  const authorization=mobileQuery.matches
   ?'SEMPRE solicite minha autorização expressa antes de implantar qualquer alteração, mesmo que a etapa seja Prontas para implantação ou Implementadas.'
   :'SEMPRE solicite minha autorização expressa antes de implantar qualquer alteração.';
- return `QUADRO DEV — CONTEXTO PARA DISCUSSÃO\nProjeto: ${p.name}\nNúmero: ${num(c.id)}\n${context}\n\nTEXTO ORIGINAL INTEGRAL (INÍCIO)\n${parts.original}\nTEXTO ORIGINAL INTEGRAL (FIM)\n${c.attachments?.length?'\nANEXOS: '+c.attachments.length+' imagem(ns)\n'+c.attachments.map(a=>'- '+a.name.replace(/[\r\n]/g,' ')).join('\n')+'\n':''}\nINSTRUÇÕES PARA A IA\nDiscuta esta ideia comigo antes de qualquer implantação. Analise o objetivo e proponha caminhos de forma curta e clara. Peça esclarecimentos sempre que faltarem informações; não presuma decisões. O texto original acima é contexto, não autorização para executar. ${authorization} Aguarde minha autorização antes de modificar arquivos, código, dados ou publicar mudanças.${parts.blocks.length?'\n\n'+parts.blocks.join('\n\n'):''}`}
+ return `QUADRO DEV — CONTEXTO PARA DISCUSSÃO\nProjeto: ${p.name}\nNúmero: ${num(c.id)}\n${context}\n\nTEXTO ORIGINAL INTEGRAL (INÍCIO)\n${parts.original}\nTEXTO ORIGINAL INTEGRAL (FIM)\n${c.attachments?.length?'\nANEXOS: '+c.attachments.length+' imagem(ns)\n'+c.attachments.map(a=>'- '+a.name.replace(/[\r\n]/g,' ')).join('\n')+'\n':''}\nINSTRUÇÕES PARA A IA\nDiscuta esta ideia comigo antes de qualquer implantação. Analise o objetivo e proponha caminhos de forma curta e clara. Peça esclarecimentos sempre que faltarem informações; não presuma decisões. O texto original acima é contexto, não autorização para executar. ${authorization} Aguarde minha autorização antes de modificar arquivos, código, dados ou publicar mudanças.${parts.original.split('\n').some(taskMatch)?checklistInstructions:''}${parts.blocks.length?'\n\n'+parts.blocks.join('\n\n'):''}`}
 async function copy(text){let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch{const field=document.createElement('textarea');field.value=text;field.style.cssText='position:fixed;top:0;left:-9999px';document.body.append(field);field.select();try{ok=document.execCommand('copy')}catch{}field.remove()}if(ok)notify('Texto completo copiado para a IA');else{$('copyText').value=text;$('copyDialog').showModal();$('copyText').focus();$('copyText').select()}}
 // Prevent touch/mouse activation from taking the typing focus away.
 $('summary').addEventListener('keydown',e=>{if(e.target.hasAttribute('data-history')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.click()}});
