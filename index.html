@@ -481,10 +481,10 @@ body{background:#fff;color:#111827}.board{background:#fff;border-radius:8px;padd
   #captureDialog #captureInputWrap #idea{height:100%;min-height:240px;resize:none;color:#fff}
   #captureDialog #captureBody>.attachment-controls{grid-column:1;grid-row:2}
   #captureDialog #desktopCaptureProjects{grid-column:2;grid-row:1;margin:0;min-width:0}
-  #captureDialog #desktopCaptureButtons{display:flex;flex-direction:column;flex-wrap:nowrap;gap:16px;max-height:calc(clamp(284px,38dvh,420px) - 52px);overflow:auto;scrollbar-width:thin;scrollbar-color:#89a8bb transparent;padding:4px}
+  #captureDialog #desktopCaptureButtons{display:flex;flex-direction:column;flex-wrap:nowrap;gap:16px;max-height:none;overflow:visible;padding:4px}
   #captureDialog #desktopCaptureButtons .capture-project-group{flex-shrink:0;width:100%}
-  #captureDialog #desktopCaptureButtons .capture-project-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:8px}
-  #captureDialog #desktopCaptureButtons button{width:100%;min-width:0;max-width:100%;margin:0;overflow-wrap:anywhere}
+  #captureDialog #desktopCaptureButtons .capture-project-list{display:flex;flex-wrap:wrap;gap:8px}
+  #captureDialog #desktopCaptureButtons button{width:auto;min-width:min(140px,100%);max-width:100%;margin:0;overflow-wrap:anywhere}
   @media(prefers-reduced-motion:reduce){#captureDialog{animation:none!important}}
   .notes-project-label{display:none}
   #notesProjectTitle{position:relative;display:table;align-self:flex-start;max-width:100%;margin:0 0 12px;padding:7px 12px;border:1px solid #9a9a9a;border-radius:8px;background:#e5e5e5;color:#111827;font-size:20px;font-weight:600;overflow-wrap:anywhere}
@@ -734,7 +734,9 @@ body{background:#fff;color:#111827}.board{background:#fff;border-radius:8px;padd
 #captureInputWrap #captureImageList,#detailEditorWrap #detailEditList{position:static;margin:0 50px 6px 12px;max-height:64px;overflow:auto}
 @media(max-width:849px){#captureInputWrap{height:clamp(190px,32dvh,280px)}}
 
-@media(min-width:850px){#captureDialog #captureInputWrap{height:clamp(284px,38dvh,420px)}}
+@media(min-width:850px){#captureDialog #captureInputWrap{min-height:clamp(284px,38dvh,420px)}
+ #captureDialog .noteVisual{contain:size}
+ #captureDialog[open]{max-height:calc(100dvh - 16px);scrollbar-width:none}}
 ::highlight(priority-high){color:#ff8585;text-decoration:underline}
 ::highlight(priority-medium){color:#f4d650;text-decoration:underline}
 #stages .card-description:has(.cardCounts) .text{height:3lh;flex:none;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
