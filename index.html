@@ -688,8 +688,28 @@ body{background:#fff;color:#111827}.board{background:#fff;border-radius:8px;padd
 .taskMeter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:600;margin:10px 0;white-space:normal}
 .taskMeter progress{flex:1;min-width:50px;width:80px;height:10px;accent-color:#16a56d}
 .taskMeter strong{background:#d1fae5;color:#075839;padding:4px 9px;border-radius:14px}
-.taskPreview:not(:empty){padding:10px 0}
-button.taskTool{min-height:34px;padding:5px 10px;margin:6px 0;font-size:14px}
+
+#captureInputWrap #idea,#detailEditorWrap #cardEditor,#captureInputWrap #ideaHighlightViewport{display:none!important}
+#captureInputWrap,#detailEditorWrap{display:flex;flex-direction:column;position:relative;border:1px solid #55758d;border-radius:8px;background:#001c31;color:white;min-height:160px}
+#detailEditorWrap{height:clamp(204px,34dvh,320px)}
+#captureInputWrap:focus-within,#detailEditorWrap:focus-within{outline:1.5px solid #feff9d;outline-offset:2px}
+.noteVisual{position:relative;flex:1;min-height:0;overflow:auto;padding:14px 50px 12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:16px;outline:none;cursor:text;text-align:left;color:white}
+.noteVisual.blank:before{content:attr(data-placeholder);position:absolute;color:#89a8bb;pointer-events:none;right:50px}
+.noteVisual>div{min-height:1.55em}
+.noteVisual .withTask{position:relative;padding-left:26px}
+.noteVisual .finished{text-decoration:line-through;color:#aac7d9}
+.noteVisual .withTask input[type=checkbox]{position:absolute;left:0;top:4px;margin:0;width:17px;height:17px;min-height:0;cursor:pointer;accent-color:#15935d}
+.noteProgress{margin:0 52px 0 14px}
+.noteProgress:not(:empty){border-top:1px solid #29516a}
+.noteProgress .taskMeter{margin:8px 0;gap:6px}
+.capture-input-wrap button.taskTool,#cardDetail button.taskTool{position:absolute;bottom:88px;right:3px;display:grid;place-items:center;margin:0;padding:0;width:44px;height:44px;min-height:44px;background:none;border:none;box-shadow:none;color:#89a8bb;z-index:2}
+.capture-input-wrap button.taskTool:hover{color:#feff9d}
+#captureInputWrap #captureImageList,#detailEditorWrap #detailEditList{position:static;margin:0 50px 6px 12px;max-height:64px;overflow:auto}
+@media(max-width:849px){#captureInputWrap{height:clamp(190px,32dvh,280px)}}
+
+@media(min-width:850px){#captureDialog #captureInputWrap{height:clamp(284px,38dvh,420px)}}
+::highlight(priority-high){color:#ff8585;text-decoration:underline}
+::highlight(priority-medium){color:#f4d650;text-decoration:underline}
 #stages .card .text:has(.taskList){display:block;max-height:none;overflow:visible;white-space:normal}
 </style></head><body><main class="shell"><aside class="project-sidebar" id="projectSidebar" aria-label="Projetos"><div class="sidebar-title">Quadro Dev</div><div class="note-priority-tools" id="notePriorityTools"><span class="priority-heading">Prioridade</span><div class="priority-row"><div class="priority-filter" role="group" aria-label="Filtrar por prioridade"><button type="button" data-filter-priority="alta" aria-pressed="false" title="Filtrar alta; clique novamente para mostrar todas"><span class="sidebar-flag flag-high" aria-hidden="true">⚑</span><span>Alta</span></button><button type="button" data-filter-priority="media" aria-pressed="false" title="Filtrar média; clique novamente para mostrar todas"><span class="sidebar-flag flag-medium" aria-hidden="true">⚑</span><span>Média</span></button><button type="button" data-filter-priority="baixa" aria-pressed="false" title="Filtrar baixa; clique novamente para mostrar todas"><span class="sidebar-flag flag-low" aria-hidden="true">⚑</span><span>Baixa</span></button></div></div></div></aside><section class="board"><header><div><h1>Quadro Dev <span class="version-label">v3</span></h1></div></header>
 <section class="capture"><div class="capture-heading"><label for="idea">Qual é a ideia?</label><button id="captureToggle" class="desktop-only" aria-expanded="false" aria-controls="captureBody" title="Abrir captura de ideia">Qual é a ideia?</button></div><div id="captureBody" hidden><script>if(matchMedia("(max-width:849px)").matches)document.getElementById("captureBody").hidden=false;</script><div class="capture-input-wrap" id="captureInputWrap"><div id="ideaHighlightViewport" aria-hidden="true"><div id="ideaHighlightText"></div></div><textarea id="idea" placeholder="Digite a ideia completa e toque no projeto abaixo…" rows="3"></textarea><button type="button" id="capturePriorityToggle" aria-label="Prioridade: baixa, sem marcação" title="Definir prioridade" aria-expanded="false" aria-controls="capturePriorityMenu" data-level="baixa">⚑</button><div id="capturePriorityMenu" role="group" aria-label="Prioridade da ideia" hidden><strong>Prioridade</strong><button type="button" data-capture-priority="alta" aria-pressed="false">🔴 Alta</button><button type="button" data-capture-priority="media" aria-pressed="false">🟡 Média</button></div><button type="button" id="captureAddImages" aria-label="Anexos" title="Anexos" aria-expanded="false" aria-controls="captureAttachmentPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5 12.3 20.2a5.5 5.5 0 0 1-7.8-7.8l9.2-9.2a3.7 3.7 0 0 1 5.2 5.2l-9.2 9.2a1.9 1.9 0 0 1-2.7-2.7l8.5-8.5"/></svg><span id="captureAttachmentCount" class="attachment-badge" hidden></span></button><div id="captureAttachmentPanel" class="attachment-panel" hidden><strong>Anexos</strong><ul id="captureImageList" class="attachment-preview-list" hidden></ul><div class="image-actions"><button type="button" id="captureChooseImage" aria-label="Adicionar imagem"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V10M3 18l5-5 3 3 5-6 5 6M20 1v6m-3-3h6"/><circle cx="8" cy="9" r="1.6"/></svg><span>Adicionar<span class="image-word"> imagem</span></span></button><button type="button" class="paste-image" id="capturePasteImage" aria-label="Colar imagem"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="5" rx="2"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2M8 12h8M8 16h6"/></svg><span>Colar</span></button></div></div></div><div class="attachment-controls">
@@ -1864,7 +1884,7 @@ function saveDetail(priorityChange){
     return false;
   }
   detail.original=JSON.stringify(detailCard());
-  if(priorityChange){$('cardEditor').value=original;updateDetailPriorityControl()}
+  if(priorityChange){$('cardEditor').value=original;taskDraft($('cardEditor'));updateDetailPriorityControl()}
   $('cardIdeaTitle').textContent=title;
   renderDetailText(text);
   detailDirty=false;
@@ -2040,7 +2060,7 @@ $('tabs').addEventListener('click',e=>{
 });
 document.addEventListener('click',e=>{const b=e.target.closest('button,[data-history]');if(!b)return;if(b.hasAttribute('data-history')){if(!mobileQuery.matches)return;historyMode=!historyMode;$('archive').hidden=true;render();document.querySelector('.stage [data-history]').focus({preventScroll:true});return}if(b.id==='newProject'){const form=$('newProjectForm'),dialog=$('newProjectDialog');if(!mobileQuery.matches){const marker=document.createElement('span');marker.id='new-project-desktop-home';marker.hidden=true;form.before(marker);const dialogMarker=document.createElement('span');dialogMarker.id='new-project-dialog-home';dialogMarker.hidden=true;dialog.before(dialogMarker);document.body.append(dialog)}dialog.append(form);form.hidden=false;highlightProjectOpener(dialog,b);dialog.showModal();positionProjectDialogs();$('projectName').focus({preventScroll:true});return}if(b.dataset.capture){void captureCard(b.dataset.capture);return}if(!b.dataset.action||b.closest('.desktop-note-actions'))return;if(!editingEnabled&&!['copy','read'].includes(b.dataset.action))return;const p=active();if(!p)return;const c=p.cards.find(c=>c.id===Number(b.dataset.id));if(c&&isNoteTrashed(c))return;switch(b.dataset.action){case 'read':if(c)openHistoryCard(c,b.closest('#mobileArchivedCards')?'Cartão arquivado':'Histórico de implementações');return;case 'copy':if(c)copy(payload(p,c));return;case 'ask':pending=pending===c.id?null:c.id;break;case 'cancel':pending=null;break;case 'archive':QuadroLifecycle.archive(c);pending=null;break;case 'restore':if(!confirm('Restaurar este cartão'+(c.implementationHistory||c.stage===3?' para Em análise com IA':'')+'?'))return;QuadroLifecycle.restore(c);break;case 'back':QuadroLifecycle.move(c,Math.max(0,c.stage-1));pending=null;break;case 'next':if(c.stage===2&&!confirm('A solução já foi publicada e validada? Confirme para mover para Implementadas.'))return;QuadroLifecycle.move(c,Math.min(3,c.stage+1));pending=null;break}save();render()});
 
-const ideaHighlightViewport=$('ideaHighlightViewport'),ideaHighlightText=$('ideaHighlightText'),ideaInput=$('idea');
+const ideaInput=$('idea');
 
 const taskPattern=/^([ \t]*(?:-[ \t]+)?\[)([ xX]*)\](?:[ \t]|$)/;
 function taskMatch(line){
@@ -2049,12 +2069,12 @@ function taskMatch(line){
 }
 function taskView(value,mode,id){
  const rows=value.split('\n');
- if(!rows.some(taskMatch))return mode==='draft'?'':esc(value);
+ if(!rows.some(taskMatch))return esc(value);
  let total=0,done=0;
  const html=rows.map((line,i)=>{
   if(line===null)return null;
   const m=taskMatch(line);
-  if(!m)return mode==='draft'?'':esc(line);
+  if(!m)return esc(line);
   total++;
   let label=esc(line.slice(m[0].length));
   for(let j=i+1;j<rows.length&&rows[j].startsWith('  ')&&!taskMatch(rows[j]);j++){
@@ -2063,75 +2083,163 @@ function taskView(value,mode,id){
   const checked=!!m[2].trim();
   if(checked)done++;
   return '<span class="taskRow"><input type="checkbox" data-task-line="'+i+'" aria-label="Tarefa '+total+'" '+(checked?'checked':'')+'><span>'+label+'</span></span>';
- }).filter(s=>s!==null&&(mode!=='draft'||s)).join('\n');
+ }).filter(s=>s!==null).join('\n');
+ return '<span class="taskList" data-tasks="'+mode+'" data-owner="'+id+'">'+html+'</span>'+taskMeter(done,total);
+}
+function taskMeter(done,total){
  const percent=done===total?100:Math.floor(done*100/total);
- return '<span class="taskList" data-tasks="'+mode+'" data-owner="'+id+'">'+html+'</span>'+
- '<span class="taskMeter" aria-live="polite">'+done+'/'+total+' · '+percent+'% <progress aria-label="Progresso das tarefas" value="'+done+'" max="'+total+'"></progress>'+
+ return '<span class="taskMeter" aria-live="polite">'+done+'/'+total+' · '+percent+'% <progress aria-label="Progresso das tarefas" value="'+done+'" max="'+total+'"></progress>'+
  (done===total?'<strong>Pronta para finalizar</strong>':'')+'</span>';
 }
-function taskDraft(input){
- $(input.id+'Tasks').innerHTML=taskView(input.value,'draft',input.id);
-}
-function taskReplace(input,start,end,text,select=false){
- input.setRangeText(text,start,end,select?'select':'end');
- input.dispatchEvent(new Event('input',{bubbles:true}));
-}
+function taskDraft(input){input.refreshTasks()}
 function installTasks(input){
- const wrap=input.parentElement;
- const button=document.createElement('button');
- button.type='button';button.className='taskTool';button.textContent='☑ Tarefa';
- button.title='Transformar linhas em tarefas';
- button.id=input.id+'TaskTool';
- wrap.before(button);
- const preview=document.createElement('div');
- preview.id=input.id+'Tasks';preview.className='taskPreview';
- wrap.after(preview);
- button.hidden=preview.hidden=input.hidden;
- button.onmousedown=e=>e.preventDefault();
- button.onclick=()=>{
-  const a=input.selectionStart,b=input.selectionEnd,v=input.value;
-  const start=v.slice(0,a).lastIndexOf('\n')+1;
-  const stop=v.indexOf('\n',b>a?b-1:b),end=stop<0?v.length:stop;
-  const rows=v.slice(start,end).split('\n');
-  const out=rows.map(line=>taskMatch(line)?line:'- [ ] '+line).join('\n');
-  input.focus();taskReplace(input,start,end,out,a!==b);
- };
- input.addEventListener('input',e=>{
-  const pos=input.selectionStart,v=input.value,start=v.slice(0,pos).lastIndexOf('\n')+1;
-  const prefix=v.slice(start,pos);
-  if(!e.isComposing&&e.data===' '&&/^(?:- )?\[(?: |x)?\] $/i.test(prefix)){
-   const marker=/x/i.test(prefix)?'- [x] ':'- [ ] ';
-   if(prefix!==marker){taskReplace(input,start,pos,marker);return}
-  }
-  taskDraft(input);
- });
- function edit(e,key){
-  if(e.isComposing||e.defaultPrevented||input.selectionStart!==input.selectionEnd)return;
-  const p=input.selectionStart,v=input.value,start=v.slice(0,p).lastIndexOf('\n')+1;
-  const line=v.slice(start).split('\n',1)[0],m=taskMatch(line);
-  if(!m){
-   if(key==='Enter'&&line.startsWith('  ')&&p>=start+2){
-    const previous=v.slice(0,start-1).split('\n');
-    while(previous.length&&previous.at(-1).startsWith('  ')&&!taskMatch(previous.at(-1)))previous.pop();
-    if(taskMatch(previous.at(-1)||'')){
-     e.preventDefault();taskReplace(input,p,p,e.shiftKey?'\n  ':'\n- [ ] ');
+
+ const editor=document.createElement('div'),footer=document.createElement('div');
+ editor.id=input.id+'Visual';editor.className='noteVisual';
+ editor.contentEditable='true';editor.setAttribute('role','textbox');
+ editor.setAttribute('aria-multiline','true');
+ editor.setAttribute('aria-label',input.getAttribute('aria-label')||'Qual é a ideia?');
+ editor.dataset.placeholder=input.placeholder;
+ footer.className='noteProgress';footer.id=input.id+'Tasks';
+ const tool=document.createElement('button');
+ tool.type='button';tool.id=input.id+'TaskTool';tool.className='taskTool';
+ tool.title='Criar tarefa';tool.setAttribute('aria-label',tool.title);
+ tool.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg>';
+ input.after(editor,footer,tool);
+ input.tabIndex=-1;input.setAttribute('aria-hidden','true');
+ input.focus=options=>editor.focus(options);
+ const history=[],future=[];
+ let last='';
+ function offsets(){
+  const s=getSelection();
+  if(!s.rangeCount||!editor.contains(s.anchorNode)||!editor.contains(s.focusNode))return [last.length,last.length];
+  function at(node,n){
+   let pos=0;
+   for(const row of editor.children){
+    if(node===editor&&n--===0)return pos;
+    if(row.contains(node)){
+     const range=document.createRange();range.selectNodeContents(row);range.setEnd(node,n);
+     return pos+row.dataset.prefix.length+range.toString().length;
     }
+    pos+=row.dataset.prefix.length+row.textContent.length+1;
    }
-   return;
+   return last.length;
   }
-  const body=start+m[0].length;
-  if(key==='Backspace'&&(p===body||p===start)){
-   e.preventDefault();taskReplace(input,start,body,'');
-  }else if(key==='Enter'&&p>=body){
-   e.preventDefault();
-   if(!line.slice(m[0].length).trim())taskReplace(input,start,start+line.length,'');
-   else taskReplace(input,p,p,e.shiftKey?'\n  ':'\n- [ ] ');
+  const r=s.getRangeAt(0);
+  return [at(r.startContainer,r.startOffset),at(r.endContainer,r.endOffset)];
+ }
+ function caret(pos){
+  for(const row of editor.children){
+   const size=row.dataset.prefix.length+row.textContent.length;
+   if(pos<=size){
+    const text=row.lastChild;
+    getSelection().collapse(text.nodeType===3?text:row,text.nodeType===3?Math.max(0,pos-row.dataset.prefix.length):row.children.length-1);
+    if(row.offsetTop<editor.scrollTop)editor.scrollTop=row.offsetTop;
+    else if(row.offsetTop+row.offsetHeight>editor.scrollTop+editor.clientHeight)editor.scrollTop=row.offsetTop+row.offsetHeight-editor.clientHeight+8;
+    return;
+   }
+   pos-=size+1;
   }
  }
- input.addEventListener('keydown',e=>edit(e,e.key));
- input.addEventListener('beforeinput',e=>{
-  if(e.inputType==='insertLineBreak'||e.inputType==='insertParagraph')edit(e,'Enter');
+ function meter(){
+  const boxes=editor.querySelectorAll('input'),total=boxes.length,done=editor.querySelectorAll(':checked').length;
+  footer.innerHTML=total?taskMeter(done,total):'';
+  editor.classList.toggle('blank',!last);
+ }
+ function draw(){
+  last=input.value;
+  const fragment=document.createDocumentFragment();
+  let count=0,continuation=false,checked=false;
+  for(const line of last.split('\n')){
+   const row=document.createElement('div'),m=taskMatch(line);
+   row.dataset.prefix=m?.[0]||'';
+   if(m){
+    const box=document.createElement('input');
+    box.type='checkbox';box.contentEditable='false';box.checked=checked=!!m[2].trim();
+    box.setAttribute('aria-label','Tarefa '+(++count));
+    row.append(box);row.className='withTask';continuation=true;
+   }else if(continuation&&line.startsWith('  '))row.className='continued';
+   else continuation=false;
+   row.classList.toggle('finished',continuation&&checked);
+   const label=line.slice(row.dataset.prefix.length);
+   row.append(label?document.createTextNode(label):document.createElement('br'));
+   fragment.append(row);
+  }
+  editor.replaceChildren(fragment);meter();
+ }
+ input.refreshTasks=()=>{history.length=future.length=0;draw();editor.scrollTop=0};
+ function change(value,pos,remember=true){
+  if(remember){history.push([last,offsets()[0]]);if(history.length>150)history.shift();future.length=0}
+  input.value=value;draw();
+  if(pos!=null){editor.focus({preventScroll:true});caret(pos)}
+  input.dispatchEvent(new Event('input',{bubbles:true}));
+ }
+ function replace(a,b,text){change(last.slice(0,a)+text+last.slice(b),a+text.length)}
+ tool.onmousedown=e=>e.preventDefault();
+ tool.onclick=()=>{
+  const [a,b]=offsets(),start=last.slice(0,a).lastIndexOf('\n')+1;
+  const stop=last.indexOf('\n',b>a?b-1:b),end=stop<0?last.length:stop;
+  replace(start,end,last.slice(start,end).split('\n').map(line=>taskMatch(line)?line:'- [ ] '+line).join('\n'));
+ };
+ editor.addEventListener('click',e=>{
+  if(!e.target.matches('input'))return;
+  e.stopPropagation();
+  const rows=last.split('\n'),i=[...editor.children].indexOf(e.target.parentElement);
+  rows[i]=(e.target.checked?'- [x] ':'- [ ] ')+rows[i].slice(taskMatch(rows[i])[0].length);
+  const scroll=editor.scrollTop;
+  change(rows.join('\n'),null);editor.scrollTop=scroll;
+  editor.children[i].firstChild.focus({preventScroll:true});
  });
+ function edit(kind,data){
+  const [a,b]=offsets(),start=last.slice(0,a).lastIndexOf('\n')+1;
+  const line=last.slice(start).split('\n')[0],m=taskMatch(line);
+  if(kind==='historyUndo'||kind==='historyRedo'){
+   const undo=kind==='historyUndo',item=(undo?history:future).pop();
+   if(item){(undo?future:history).push([last,a]);change(item[0],item[1],false)}
+  }else if(kind==='insertParagraph'||kind==='insertLineBreak'){
+   const row=editor.children[last.slice(0,a).split('\n').length-1];
+   if(m&&!line.slice(m[0].length).trim())replace(start,start+line.length,'');
+   else replace(a,b,m||row?.classList.contains('continued')?(kind==='insertLineBreak'?'\n  ':'\n- [ ] '):'\n');
+  }else if(kind.startsWith('delete')){
+   if(a!==b)replace(a===m?.[0].length&&b===last.length?0:a,b,'');
+   else if(kind.endsWith('Backward')&&m&&a===start+m[0].length)replace(start,a,'');
+   else if(kind.endsWith('Backward')&&a===start&&a)replace(a-1,a,'');
+   else if(kind.endsWith('Forward')&&a===start+line.length&&a<last.length){
+    const next=taskMatch(last.slice(a+1).split('\n')[0]);replace(a,a+1+(next?.[0].length||0),'');
+   }else return false;
+  }else if(kind==='insertText'&&data!=null){
+   const prefix=last.slice(start,a)+data;
+   if(/^(?:- )?\[(?: |x)?\] $/i.test(prefix))replace(start,b,/x/i.test(prefix)?'- [x] ':'- [ ] ');
+   else if(a!==b)replace(a,b,data);
+   else return false;
+  }else return false;
+  return true;
+ }
+ editor.addEventListener('keydown',e=>{
+  if(e.isComposing||e.target!==editor)return;
+  const key=e.key.toLowerCase();
+  const kind=key==='enter'?(e.shiftKey?'insertLineBreak':'insertParagraph'):
+   (e.ctrlKey||e.metaKey)&&['z','y'].includes(key)?(key==='y'||e.shiftKey?'historyRedo':'historyUndo'):null;
+  if(kind&&edit(kind))e.preventDefault();
+ });
+ editor.addEventListener('beforeinput',e=>{
+  if(!e.isComposing&&e.cancelable&&(e.inputType.startsWith('format')||edit(e.inputType,e.data)))e.preventDefault();
+ });
+ editor.addEventListener('paste',e=>{
+  e.preventDefault();replace(...offsets(),e.clipboardData.getData('text/plain').replace(/\r\n?/g,'\n'));
+ });
+ editor.addEventListener('drop',e=>e.preventDefault());
+ editor.addEventListener('input',e=>{
+  if(e.target!==editor)return;
+  const value=[...editor.childNodes].map(row=>(row.dataset?.prefix||'')+row.textContent).join('\n');
+  if(value===last)return;
+  history.push([last,Math.max(0,offsets()[0]-1)]);if(history.length>150)history.shift();future.length=0;
+  input.value=last=value;
+  editor.classList.toggle('blank',!value);
+  input.dispatchEvent(new Event('input',{bubbles:true}));
+ });
+ for(const name of ['compositionstart','compositionend'])editor.addEventListener(name,()=>input.dispatchEvent(new Event(name)));
+ input.refreshTasks();
 }
 document.addEventListener('click',e=>{
  const box=e.target.closest('[data-task-line]');
@@ -2139,7 +2247,7 @@ document.addEventListener('click',e=>{
  e.stopPropagation();
  const {tasks,owner}=box.closest('[data-tasks]').dataset;
  const card=tasks==='card'?active()?.cards.find(c=>c.id===Number(owner)):null;
- const input=tasks==='draft'?$(owner):$('cardEditor');
+ const input=$('cardEditor');
  if(tasks==='card'&&(!card||detailDialog.open||!editingEnabled||blocked)||tasks==='detail'&&!detailWritable()){
   e.preventDefault();return;
  }
@@ -2152,8 +2260,7 @@ document.addEventListener('click',e=>{
  if(card){card.text=joinAiText(next,parts.blocks);save();render();return}
  const a=input.selectionStart,b=input.selectionEnd,old=input.value;
  input.value=next;input.setSelectionRange(a,b);
- if(tasks==='draft')input.dispatchEvent(new Event('input',{bubbles:true}));
- else{
+ {
   detailDirty=true;
   if(!saveDetail()){input.value=old;detailDirty=false;e.preventDefault();$('detailStatus').textContent=$('detailSaveStatus').textContent}
  }
@@ -2165,14 +2272,20 @@ installTasks($('idea'));
 installTasks($('cardEditor'));
 
 function refreshIdeaHighlight(){
- const value=ideaInput.value,pattern=/(^|[^\p{L}\p{N}_])(prioridade[ \t]+(alta|m[eé]dia))(?=$|[^\p{L}\p{N}_])/giu,matches=[...value.matchAll(pattern)],fragment=document.createDocumentFragment();
- let start=0;for(const match of matches){const begin=match.index+match[1].length;fragment.append(document.createTextNode(value.slice(start,begin)));const mark=document.createElement('mark');mark.className=match[3].toLocaleLowerCase('pt-BR')==='alta'?'high':'medium';const end=begin+match[2].length+(value[begin+match[2].length]===','?1:0);mark.textContent=value.slice(begin,end);fragment.append(mark);start=end}fragment.append(document.createTextNode(value.slice(start)+(value.endsWith('\n')?'\n':'')));ideaHighlightText.replaceChildren(fragment);
- $('captureInputWrap').classList.toggle('has-written-priority',matches.length>0);
- if(!matches.length)return;
- const style=getComputedStyle(ideaInput);for(const key of ['fontFamily','fontSize','fontWeight','fontStyle','lineHeight','letterSpacing','textTransform','textIndent','wordSpacing','tabSize','paddingTop','paddingRight','paddingBottom','paddingLeft'])ideaHighlightText.style[key]=style[key];
- ideaHighlightViewport.style.left=(ideaInput.offsetLeft+ideaInput.clientLeft)+'px';ideaHighlightViewport.style.top=(ideaInput.offsetTop+ideaInput.clientTop)+'px';ideaHighlightViewport.style.width=ideaInput.clientWidth+'px';ideaHighlightViewport.style.height=ideaInput.clientHeight+'px';ideaHighlightViewport.scrollTop=ideaInput.scrollTop;ideaHighlightViewport.scrollLeft=ideaInput.scrollLeft;
+ if(!CSS.highlights)return;
+ const high=new Highlight(),medium=new Highlight();
+ const walker=document.createTreeWalker($('ideaVisual'),NodeFilter.SHOW_TEXT);
+ while(walker.nextNode()){
+  const node=walker.currentNode;
+  for(const match of node.data.matchAll(/(^|[^\p{L}\p{N}_])(prioridade[ \t]+(alta|m[eé]dia))(?=$|[^\p{L}\p{N}_])/giu)){
+   const range=document.createRange(),start=match.index+match[1].length;
+   range.setStart(node,start);range.setEnd(node,start+match[2].length);
+   (match[3].toLowerCase()==='alta'?high:medium).add(range);
+  }
+ }
+ CSS.highlights.set('priority-high',high);CSS.highlights.set('priority-medium',medium);
 }
-ideaInput.addEventListener('input',refreshIdeaHighlight);ideaInput.addEventListener('scroll',()=>{ideaHighlightViewport.scrollTop=ideaInput.scrollTop;ideaHighlightViewport.scrollLeft=ideaInput.scrollLeft});new ResizeObserver(refreshIdeaHighlight).observe(ideaInput);window.addEventListener('resize',refreshIdeaHighlight);
+ideaInput.addEventListener('input',refreshIdeaHighlight);
 const capturePriorityConflict=document.createElement('dialog');
 capturePriorityConflict.id='capturePriorityConflict';capturePriorityConflict.setAttribute('aria-labelledby','capturePriorityConflictTitle');capturePriorityConflict.innerHTML='<h2 id="capturePriorityConflictTitle">Prioridades diferentes</h2><p id="capturePriorityConflictText"></p><div class="conflict-actions"><button type="button" id="reviewWrittenPriority">Voltar e revisar</button><button type="button" id="confirmWrittenPriority">Salvar com a prioridade escrita</button></div>';document.body.append(capturePriorityConflict);
 function parseWrittenPriority(raw){
