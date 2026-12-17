@@ -710,8 +710,11 @@ body{background:#fff;color:#111827}.board{background:#fff;border-radius:8px;padd
 @media(min-width:850px){#captureDialog #captureInputWrap{height:clamp(284px,38dvh,420px)}}
 ::highlight(priority-high){color:#ff8585;text-decoration:underline}
 ::highlight(priority-medium){color:#f4d650;text-decoration:underline}
-#stages .card-description>.taskMeter{margin:0 0 8px;line-height:21px;flex-wrap:nowrap}
-#stages .card .text:has(.taskList){height:3lh;flex:none;overflow:hidden}
+.taskHeading{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px;line-height:24px}
+.cardCounts,.taskCount{display:flex;align-items:center;gap:6px;font-size:14px;line-height:21px}
+.cardCounts{gap:14px;margin-top:6px}
+#stages .card .cardCounts .card-attachment-count{margin:0;padding:0}
+.taskCount.taskComplete{background:#d1fae5;color:#075839;border-radius:5px;padding:0 5px}
 #stages .card:not(.note-expanded){align-self:start}
 </style></head><body><main class="shell"><aside class="project-sidebar" id="projectSidebar" aria-label="Projetos"><div class="sidebar-title">Quadro Dev</div><div class="note-priority-tools" id="notePriorityTools"><span class="priority-heading">Prioridade</span><div class="priority-row"><div class="priority-filter" role="group" aria-label="Filtrar por prioridade"><button type="button" data-filter-priority="alta" aria-pressed="false" title="Filtrar alta; clique novamente para mostrar todas"><span class="sidebar-flag flag-high" aria-hidden="true">⚑</span><span>Alta</span></button><button type="button" data-filter-priority="media" aria-pressed="false" title="Filtrar média; clique novamente para mostrar todas"><span class="sidebar-flag flag-medium" aria-hidden="true">⚑</span><span>Média</span></button><button type="button" data-filter-priority="baixa" aria-pressed="false" title="Filtrar baixa; clique novamente para mostrar todas"><span class="sidebar-flag flag-low" aria-hidden="true">⚑</span><span>Baixa</span></button></div></div></div></aside><section class="board"><header><div><h1>Quadro Dev <span class="version-label">v3</span></h1></div></header>
 <section class="capture"><div class="capture-heading"><label for="idea">Qual é a ideia?</label><button id="captureToggle" class="desktop-only" aria-expanded="false" aria-controls="captureBody" title="Abrir captura de ideia">Qual é a ideia?</button></div><div id="captureBody" hidden><script>if(matchMedia("(max-width:849px)").matches)document.getElementById("captureBody").hidden=false;</script><div class="capture-input-wrap" id="captureInputWrap"><div id="ideaHighlightViewport" aria-hidden="true"><div id="ideaHighlightText"></div></div><textarea id="idea" placeholder="Digite a ideia completa e toque no projeto abaixo…" rows="3"></textarea><button type="button" id="capturePriorityToggle" aria-label="Prioridade: baixa, sem marcação" title="Definir prioridade" aria-expanded="false" aria-controls="capturePriorityMenu" data-level="baixa">⚑</button><div id="capturePriorityMenu" role="group" aria-label="Prioridade da ideia" hidden><strong>Prioridade</strong><button type="button" data-capture-priority="alta" aria-pressed="false">🔴 Alta</button><button type="button" data-capture-priority="media" aria-pressed="false">🟡 Média</button></div><button type="button" id="captureAddImages" aria-label="Anexos" title="Anexos" aria-expanded="false" aria-controls="captureAttachmentPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5 12.3 20.2a5.5 5.5 0 0 1-7.8-7.8l9.2-9.2a3.7 3.7 0 0 1 5.2 5.2l-9.2 9.2a1.9 1.9 0 0 1-2.7-2.7l8.5-8.5"/></svg><span id="captureAttachmentCount" class="attachment-badge" hidden></span></button><div id="captureAttachmentPanel" class="attachment-panel" hidden><strong>Anexos</strong><ul id="captureImageList" class="attachment-preview-list" hidden></ul><div class="image-actions"><button type="button" id="captureChooseImage" aria-label="Adicionar imagem"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V10M3 18l5-5 3 3 5-6 5 6M20 1v6m-3-3h6"/><circle cx="8" cy="9" r="1.6"/></svg><span>Adicionar<span class="image-word"> imagem</span></span></button><button type="button" class="paste-image" id="capturePasteImage" aria-label="Colar imagem"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="5" rx="2"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2M8 12h8M8 16h6"/></svg><span>Colar</span></button></div></div></div><div class="attachment-controls">
@@ -1082,8 +1085,13 @@ function noteOpening(project,card){
  return 'animated';
 }
 function noteCard(c,actions,opening){
- const summary={meter:''};
- const preview=taskView(splitAiText(c.text).original,'card',c.id,summary);
+ const original=splitAiText(c.text).original;
+ const lines=original.split('\n'),tasks=lines.map(taskMatch).filter(Boolean);
+ const done=tasks.filter(m=>m[2].trim()).length;
+ const heading=c.ideaTitle||lines.map(line=>line.slice(taskMatch(line)?.[0].length||0).trim()).find(Boolean)||'Tarefas';
+ const compact='<span class="taskHeading">'+esc(heading)+'</span><div class="cardCounts">'+
+  '<span class="taskCount'+(done===tasks.length?' taskComplete':'')+'" aria-label="'+done+' de '+tasks.length+' tarefas concluídas">'+
+  '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="m5 8 2 2 4-5"/></svg>'+done+'/'+tasks.length+'</span>';
  return `<article class="card"${opening?' data-note-opening="'+opening+'"':''}>
   <div class="top">
    <span class="number" data-priority="${notePriority(c)}" aria-label="Nota ${num(c.id)}, prioridade ${notePriority(c)==='media'?'média':notePriority(c)}">Nº ${num(c.id)}</span>
@@ -1093,10 +1101,9 @@ function noteCard(c,actions,opening){
    </div>
   </div>
   <div class="card-description" data-description="${c.id}" role="button" tabindex="0" aria-label="Ler cartão ${num(c.id)}${c.ideaTitle?': '+esc(c.ideaTitle):''}" ${opening==='inline'?'aria-expanded="false" aria-controls="cardDetail"':'aria-haspopup="dialog"'}>
-   ${summary.meter}
-   ${c.ideaTitle?`<span class="card-title">${esc(c.ideaTitle)}</span>`:''}
-   <p class="text">${preview}</p>
+   ${tasks.length?compact:((c.ideaTitle?'<span class="card-title">'+esc(c.ideaTitle)+'</span>':'')+'<p class="text">'+esc(original)+'</p>')}
    ${c.attachments?.length?`<div class="card-attachment-count" aria-label="${c.attachments.length} anexo(s)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5 12.3 20.2a5.5 5.5 0 0 1-7.8-7.8l9.2-9.2a3.7 3.7 0 0 1 5.2 5.2l-9.2 9.2a1.9 1.9 0 0 1-2.7-2.7l8.5-8.5"/></svg><span>${c.attachments.length}</span></div>`:''}
+   ${tasks.length?'</div>':''}
   </div>
   ${actions}
  </article>`;
@@ -2072,7 +2079,7 @@ function taskMatch(line){
  const match=line.match(taskPattern);
  return match && /^(?: *|[xX])$/.test(match[2]) ? match : null;
 }
-function taskView(value,mode,id,summary){
+function taskView(value,mode,id){
  const rows=value.split('\n');
  if(!rows.some(taskMatch))return esc(value);
  let total=0,done=0;
@@ -2089,8 +2096,7 @@ function taskView(value,mode,id,summary){
   if(checked)done++;
   return '<span class="taskRow"><input type="checkbox" data-task-line="'+i+'" aria-label="Tarefa '+total+'" '+(checked?'checked':'')+'><span>'+label+'</span></span>';
  }).filter(s=>s!==null).join('\n');
- if(summary)summary.meter=taskMeter(done,total);
- return '<span class="taskList" data-tasks="'+mode+'" data-owner="'+id+'">'+html+'</span>'+(summary?'':taskMeter(done,total));
+ return '<span class="taskList" data-tasks="'+mode+'" data-owner="'+id+'">'+html+'</span>'+taskMeter(done,total);
 }
 function taskMeter(done,total){
  const percent=done===total?100:Math.floor(done*100/total);
