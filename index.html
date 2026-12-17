@@ -2200,11 +2200,12 @@ const checklistInstructions=`
 INSTRUÇÕES PARA EXECUÇÃO DAS TAREFAS
 - Siga a ordem do checklist. [x] indica tarefa concluída e [ ] indica tarefa pendente. Ignore as concluídas.
 - Identifique a primeira tarefa pendente e discuta comigo como realizá-la. Se todas estiverem concluídas, informe isso e pare.
-- Peça minha autorização expressa para executar essa tarefa e aguarde minha resposta.
-- Execute somente a tarefa autorizada, mesmo que outras estejam relacionadas.
-- Apresente o resultado e aguarde minha conferência. Se eu pedir ajustes, permaneça nessa tarefa até minha aprovação.
-- Aprovar o resultado não autoriza avançar. Peça minha autorização expressa antes de passar à próxima tarefa.
-- Repita esse processo para cada tarefa. A autorização para avançar permite discutir a próxima tarefa. Para executá-la, peça uma nova autorização expressa.`;
+- Acompanhe o estado das tarefas nesta conversa sem pedir que eu reenvie o texto original.
+- Antes de executar cada tarefa, peça minha autorização expressa e aguarde minha resposta. Execute somente a tarefa autorizada.
+- Após a implementação, apresente o resultado e aguarde minha conferência. Se eu pedir ajustes, permaneça na tarefa atual até minha aprovação. Se houver dúvida sobre a aprovação, peça esclarecimento.
+- Quando eu aprovar o resultado de forma inequívoca, por exemplo, “ficou OK” ou “concluído”, marque a tarefa como concluída no acompanhamento da conversa e mostre o progresso atualizado em quantidade e porcentagem.
+- Inicie automaticamente a discussão da próxima tarefa pendente, sem exigir um comando de avanço. A aprovação anterior não autoriza a execução da próxima tarefa. Peça uma nova autorização expressa para executá-la.
+- Após a aprovação da última tarefa, apresente um resumo das alterações realizadas e encerre o acompanhamento.`;
 function payload(p,c){
  const parts=splitAiText(c.text);
  const context=mobileQuery.matches?'Etapa: '+steps[c.stage][0]:'Situação: '+noteStateLabel[noteState(c)];
