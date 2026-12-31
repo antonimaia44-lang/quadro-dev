@@ -396,7 +396,7 @@ body{background:#fff;color:#111827}.board{background:#fff;border-radius:8px;padd
   #projectRead[data-collection] #closeProjectRead{min-height:40px;margin:8px 0 0;padding:8px 14px;border:1px solid #78a58d;border-radius:8px;background:#315c4c;color:#fff}
   #projectRead[data-collection="archived"] #closeProjectRead{background:#512b32;border-color:#d98282}
   #projectRead[data-collection] #closeProjectRead:hover{filter:brightness(1.2)}
-  .shell{max-width:1500px;display:grid;grid-template-columns:225px minmax(0,1fr);gap:0;align-items:stretch}
+  .shell{max-width:1920px;display:grid;grid-template-columns:225px minmax(0,1fr);gap:0;align-items:stretch}
   .project-sidebar{display:flex;flex-direction:column;align-self:start;background:#001e34;border:1px solid #31516a;border-radius:10px;padding:24px 16px;min-width:0}
   .sidebar-title{font-size:23px;font-weight:600;margin:0 0 16px;color:#fff}
   .project-sidebar .project-list-label{margin:0 0 12px;color:#c2d4e0;font-size:14px}
@@ -498,7 +498,7 @@ body{background:#fff;color:#111827}.board{background:#fff;border-radius:8px;padd
   .project-sidebar #captureButtons:not(.managing) .project-choice>button[aria-pressed="false"]:is(:hover,:focus-visible){background:transparent;opacity:1}
   .project-sidebar #captureButtons:not(.managing) .project-choice:has(>button[aria-pressed="true"]){background:#e5e5e5;border-color:#9a9a9a}
   .project-sidebar #captureButtons:not(.managing) .project-choice>button[aria-pressed="true"]{background:transparent;color:#111827}
-  .board>#stages{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px;align-items:stretch;min-height:120px;padding:14px;background:#123b58;border:1px solid #51718a;border-radius:8px}
+  .board>#stages{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;align-items:stretch;grid-auto-rows:1fr;min-height:120px;padding:14px;background:#123b58;border:1px solid #51718a;border-radius:8px}
   /* Fundo anterior das notas ativas: #555555. */
   .board>#stages[data-note-view="active"]{background-color:#222222;border:var(--project-outline-width) solid var(--project-outline-color);background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:210px 95px,210px 95px,145px 130px,145px 130px;background-position:20px 15px,20px 15px,90px 60px,90px 60px}
   .board>#stages:is([data-note-view="completed"],[data-note-view="archived"],[data-note-view="trash"]){background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:210px 95px,210px 95px,145px 130px,145px 130px;background-position:20px 15px,20px 15px,90px 60px,90px 60px}
@@ -777,7 +777,7 @@ body{background:#fff;color:#111827}.board{background:#fff;border-radius:8px;padd
 .cardCounts{gap:14px;margin-top:6px}
 #stages .card .cardCounts .card-attachment-count{margin:0;padding:0}
 .taskCount.taskComplete{background:#d1fae5;color:#075839;border-radius:5px;padding:0 5px}
-#stages .card:not(.note-expanded){align-self:start}
+#stages .card:not(.note-expanded){align-self:stretch}
 
 #stages .card[data-note-priority="alta"]:not(.note-expanded){background:#953840;color:#fff;border-color:#6f242d}
 #stages .card[data-note-priority="media"]:not(.note-expanded){background:#ead78d;color:#171a1c;border-color:#c5a745}
@@ -1667,7 +1667,7 @@ function renderNoteTrash(){
    <small ${ready?'data-due':''}>${ready?'Prazo de 30 dias encerrado. Autorize a exclusão ou restaure a nota.':'Disponível para revisão em '+noteTrashDate.format(deadline)+'.'}</small>
    <div class="note-trash-actions">
     <button type="button" data-trash-action="restore" ${attributes}>Restaurar</button>
-    ${ready?`<button type="button" data-trash-action="purge" ${attributes}>Excluir definitivamente</button>`:''}
+    <button type="button" data-trash-action="purge" ${attributes}>Excluir definitivamente</button>
    </div>
   </article>`;
  }).join('')||'<p>Nenhuma nota na lixeira.</p>';
@@ -1685,7 +1685,6 @@ $('stages').addEventListener('click',event=>{
  const card=project?.cards.find(item=>item.id===Number(button.dataset.id)&&isNoteTrashed(item));
  if(!card)return;
  if(button.dataset.trashAction==='purge'){
-  if(card.trashedAt+NOTE_TRASH_PERIOD>Date.now()){renderNoteTrash();return}
   if(!confirm(`Excluir definitivamente a nota Nº ${num(card.id)} de “${project.name}”?`))return;
   if(!projectWritable())return;
   project.cards=project.cards.filter(item=>item!==card);
